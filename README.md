@@ -1,4 +1,4 @@
-# Portfolio de Yoann SIMONNEAU (version 6 : galeries comme sur Portfoliobox, site pleine largeur, petits éléments faciles à modifier)
+# Portfolio de Yoann SIMONNEAU (version 7 : galeries comme sur Portfoliobox, site pleine largeur, petits éléments faciles à modifier)
 
 Ton site se modifie **directement sur la page**, depuis `https://tonpseudo.github.io/admin.html`, sur ordinateur comme sur téléphone.
 
@@ -24,6 +24,9 @@ Chaque élément a sa propre barre jaune et ses propres réglages : **Contenu, S
 | Plusieurs pastilles sur une ligne | Petit **+** à droite des pastilles. Survole une pastille : ⠿ ↑ ↓ ⧉ 🗑. |
 | Lignes de parcours, infos, crédits | **+ Ajouter une ligne** sous la liste, sur la page. Survole une ligne pour la déplacer ou la supprimer. |
 | Parcours projets / formations | ✎ sur la liste du parcours → **⇆ Projets à gauche \| Formations à droite**. Glisse une ligne (⠿) d’une colonne à l’autre. Nouvelle section : **+ Section → Parcours : projets \| formations**. |
+| Un élément sur les deux colonnes | Survole-le → **⇔** dans sa barre jaune (encore ⇔ pour le remettre dans sa colonne). |
+| Téléphone cohérent avec l’ordinateur | **⚙ Réglages → 📱 Téléphone → Disposition sur téléphone : Comme l’ordinateur** (mêmes colonnes, 3 au maximum) ou Simplifiée. |
+| Taille de l’e-mail et du téléphone (contact) | ✎ sur les coordonnées → **Taille de l’e-mail et du téléphone**. |
 | Mettre des éléments à gauche / à droite | **✎ Section → Colonnes de la section : Deux colonnes**, puis glisse chaque élément dans sa colonne (⠿). |
 | Image + texte (ex. À propos) | ✎ Section → « L’image et le texte commencent » : **En haut** (l’image ne bouge plus quand le texte s’allonge), centrés ou en bas. |
 | Typologies de projets (filtres) | Accueil → **+ Typologie** au bout des filtres, ou ☰ Pages → Projets. Autant que tu veux, plusieurs par projet. |

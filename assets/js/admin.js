@@ -197,7 +197,7 @@
   function frameReady(w) {
     win = w; fdoc = w.document;
     const l = fdoc.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=6';
+    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=7';
     fdoc.head.appendChild(l);
     fixImages();
     ov.install();
@@ -240,6 +240,7 @@
           <button data-a="b-up" title="Monter">↑</button><button data-a="b-down" title="Descendre">↓</button>
           <button data-a="b-group" class="not-free" title="Grouper : mettre cet élément dans un cadre (tu pourras y glisser d’autres éléments)">⊞</button>
           <button data-a="b-ungroup" class="only-grp" title="Dégrouper : sortir les éléments du cadre">⊟</button>
+          <button data-a="b-span" class="only-deux" title="Étendre sur les deux colonnes (toute la largeur) / remettre dans une colonne">⇔</button>
           <button data-a="b-front" class="only-free" title="Premier plan">⬆</button><button data-a="b-back" class="only-free" title="Arrière-plan">⬇</button>
           <button data-a="b-dup" title="Dupliquer">⧉</button><button data-a="b-del" class="danger" title="Supprimer l’élément">🗑</button></div>
         <div class="edo-grip" title="Attrape et glisse pour déplacer l’élément (même vers une autre section ou colonne)">⠿</div>
@@ -372,6 +373,8 @@
         $$('.only-free', this.bbar).forEach(b => { b.style.display = free ? '' : 'none'; });
         $$('.not-free', this.bbar).forEach(b => { b.style.display = free ? 'none' : ''; });
         $$('.only-grp', this.bbar).forEach(b => { b.style.display = info.bloc.k === 'groupe' ? '' : 'none'; });
+        const deux = info.list === info.sec.blocs && info.sec.layout === 'deux';
+        $$('.only-deux', this.bbar).forEach(b => { b.style.display = deux ? '' : 'none'; b.classList.toggle('on', deux && info.bloc.col === 'plein'); b.title = info.bloc.col === 'plein' ? 'Remettre dans une colonne' : 'Étendre sur les deux colonnes (toute la largeur)'; });
         let bx = Math.max(4, Math.min(r.left - 4, vw - (this.bbar.offsetWidth || 260) - 4)), by = Math.max(r.top - 34, 4);
         if (sec) { // évite de recouvrir la barre de la section
           const sb = this.bar.getBoundingClientRect(), bw2 = this.bbar.offsetWidth || 260;
@@ -612,6 +615,12 @@
       if (a === 'b-add') openAddBloc(bi.sec.id, i + 1, bi.bloc.col, list);
       if (a === 'b-group') groupBloc(bi);
       if (a === 'b-ungroup') ungroupBloc(bi);
+      if (a === 'b-span' && bi.list === bi.sec.blocs && bi.sec.layout === 'deux') {
+        const b = bi.bloc;
+        if (b.col === 'plein') { b.col = b.colAvant === 'd' ? 'd' : 'g'; delete b.colAvant; } else { b.colAvant = b.col || 'g'; b.col = 'plein'; }
+        changed(); refreshPanelSoon();
+        ED.toast(b.col === 'plein' ? 'L’élément prend maintenant toute la largeur (les deux colonnes).' : 'L’élément est revenu dans sa colonne.');
+      }
       if (a === 'b-front') { bi.bloc.pos.z = Math.max(...list.map(x => +(x.pos || {}).z || 1)) + 1; changed(); }
       if (a === 'b-back') { list.forEach(x => { if (x.pos) x.pos.z = (+x.pos.z || 1) + 1; }); bi.bloc.pos.z = 1; changed(); }
       return;
@@ -1329,7 +1338,7 @@
       h('p', { class: 'help' }, 'Clique sur ✎ pour régler un élément (contenu, style, texte, animation). Tu peux aussi les glisser directement sur la page avec ⠿.'),
       h('div', { class: 'el-list' }, list.map((b, i) => h('div', { class: 'el-row' },
         h('button', { class: 'el-name', onclick: () => selectBloc(b.id) }, h('b', {}, blocName(b)), h('span', {}, rowName(b))),
-        top && sec.layout === 'deux' ? (() => { const s = h('select', { class: 'el-col', title: 'Colonne', onchange: e => { b.col = e.target.value; changed(); } }, [['g', 'Gauche'], ['d', 'Droite'], ['plein', 'Pleine largeur']].map(([v, l]) => h('option', { value: v }, l))); s.value = b.col || 'g'; return s; })() : null,
+        top && sec.layout === 'deux' ? (() => { const s = h('select', { class: 'el-col', title: 'Colonne', onchange: e => { b.col = e.target.value; changed(); } }, [['g', 'Gauche'], ['d', 'Droite'], ['plein', 'Les deux colonnes']].map(([v, l]) => h('option', { value: v }, l))); s.value = b.col || 'g'; return s; })() : null,
         h('button', { class: 'sm', title: 'Monter', onclick: () => mv(i, -1) }, '↑'), h('button', { class: 'sm', title: 'Descendre', onclick: () => mv(i, 1) }, '↓'),
         h('button', { class: 'sm', title: 'Régler', onclick: () => selectBloc(b.id) }, '✎'),
         h('button', { class: 'sm danger', title: 'Supprimer', onclick: () => { if (confirm(`Supprimer « ${blocName(b)} » ?`)) { list.splice(i, 1); cleanupGroups(sec.blocs); changed(); refreshPanelSoon(); } } }, '🗑')))),
@@ -1341,7 +1350,7 @@
   const NOTE_TXT = { t: 'note', l: 'Le texte se modifie directement sur la page : clique dedans et écris. Sélectionne des mots pour les mettre en gras, en lien, en couleur, ou relier un document (📎).' };
   const TEXT_KINDS = ['pastille', 'surtitre', 'titre', 'soustitre', 'texte', 'tags', 'boutons', 'document', 'infos', 'credits', 'liste', 'coordonnees', 'formulaire', 'reseaux', 'fichiers', 'projets'];
   const placeFields = sec => sec.layout === 'deux'
-    ? [{ k: 'col', l: 'Colonne', t: 'seg', options: [['g', 'Gauche'], ['d', 'Droite'], ['plein', 'Pleine largeur']] }]
+    ? [{ k: 'col', l: 'Colonne', t: 'seg', options: [['g', 'Gauche'], ['d', 'Droite'], ['plein', 'Les deux (toute la largeur)']], help: 'Ou clique ⇔ dans la barre de l’élément, sur la page.' }]
     : sec.layout === 'libre' ? [{ t: 'heading', l: 'Position (composition libre)' }, { k: 'pos.x', m: 'posM.x', l: 'Position X', t: 'range', min: 0, max: 98, step: 0.5, unit: '%' }, { k: 'pos.y', m: 'posM.y', l: 'Position Y', t: 'range', min: 0, max: 98, step: 0.5, unit: '%' },
       { k: 'pos.w', m: 'posM.w', l: 'Largeur', t: 'range', min: 5, max: 100, unit: '%' }, { k: 'pos.z', l: 'Ordre des couches', t: 'range', min: 1, max: 30 }] : [];
   const LAYOUT_FIELDS = {
@@ -1413,7 +1422,7 @@
       { id: 'duo', l: 'Duo', d: 'duo', svg: Lg0('duo') }]]
   ];
   const GAL_MOB = [
-    { id: '', l: 'Automatique', svg: rowsSvg([[1, 1], [1], [1, 1]]), tip: 'Comme sur ordinateur, avec 2 photos au maximum par rangée.' },
+    { id: '', l: 'Automatique', svg: rowsSvg([[1, 1], [1], [1, 1]]), tip: 'Comme sur ordinateur, avec 3 photos au maximum par rangée (2 en disposition « Simplifiée »).' },
     { id: 'ordi', l: 'Comme sur ordi', svg: rowsSvg([[1, 1, 1], [1, 1.4]]) },
     { id: '1', l: '1 par rangée', svg: rowsSvg([[1], [1]]) },
     { id: '2', l: '2 par rangée', svg: rowsSvg([[1.3, 1], [1, 1.4]]) },
@@ -1461,7 +1470,7 @@
       { k: 'c.remplirDerniere', l: 'La dernière rangée remplit aussi toute la largeur', t: 'check', if: o => isMosa(o) && galMode(o.c) === 'auto' },
       { t: 'note', l: 'Chaque rangée remplit toute la largeur en gardant le format exact de chaque photo. Pour ajuster photo par photo : survole une photo sur la page → « ↵ Rangée » pour commencer une nouvelle rangée avec elle, « ⤴ Rangée » pour la remonter dans la rangée du dessus, ⠿ pour la déplacer (lâche-la à gauche ou à droite d’une autre photo).', if: isMosa },
       { k: 'c.colonnes', m: 'c.colonnesM', l: 'Colonnes', lm: 'Colonnes sur téléphone', t: 'range', min: 1, max: 6, if: o => ['puzzle', 'grille', 'colonnes'].includes(o.c.disposition) },
-      { k: 'c.colonnesM', l: '📱 Colonnes sur téléphone', t: 'range', min: 1, max: 3, if: o => !MOB() && ['puzzle', 'grille', 'colonnes'].includes(o.c.disposition) },
+      { k: 'c.colonnesM', l: '📱 Colonnes sur téléphone', t: 'range', min: 1, max: 3, auto: 0, help: 'Auto = comme sur ordinateur (3 au maximum).', if: o => !MOB() && ['puzzle', 'grille', 'colonnes'].includes(o.c.disposition) },
       { k: 'c.hauteurRang', m: 'c.hauteurRangM', l: 'Hauteur d’une rangée', t: 'range', min: 60, max: 900, step: 10, unit: 'px', if: o => o.c.disposition === 'puzzle' },
       { k: 'c.hauteurBande', m: 'c.hauteurBandeM', l: 'Hauteur de la bande', t: 'range', min: 100, max: 1200, step: 10, unit: 'px', if: o => o.c.disposition === 'bande' },
       { k: 'c.defilementAuto', l: 'Défilement automatique', t: 'check', if: o => o.c.disposition === 'diaporama' },
@@ -1480,11 +1489,13 @@
     credits: [NOTE_TXT, { t: 'note', l: '« + Ajouter une personne » sous la liste, sur la page.' }, { k: 'c.lignes', l: 'Personnes', t: 'pairs', a: ['fonction', 'Fonction'], b: ['noms', 'Noms (séparés par « - »)'], area: true }],
     liste: [{ t: 'action', l: '⇆ Projets à gauche | Formations à droite', act: 'split-parcours', if: (o, ctx) => !parcoursSplit(o) },
       { t: 'note', l: 'Pour passer une ligne d’une colonne à l’autre : survole-la et glisse-la avec ⠿ dans l’autre liste.' },
-      { t: 'note', l: 'Ajoute une ligne directement sur la page avec « + Ajouter une ligne ». Survole une ligne pour la déplacer (⠿), la dupliquer ou la supprimer. Clique sur « + Logo » pour ajouter un logo.' }, { k: 'c.items', l: 'Lignes du parcours', t: 'liste' }, { k: 'c.logos', l: 'Couleur des logos', t: 'seg', options: [['nb', 'Noir & blanc'], ['blanc', 'Blanc'], ['noir', 'Noir'], ['couleur', 'Couleur']] },
+      { t: 'note', l: 'Ajoute une ligne directement sur la page avec « + Ajouter une ligne ». Survole une ligne pour la déplacer (⠿), la dupliquer ou la supprimer. Clique sur « + Logo » pour ajouter un logo.' }, { k: 'c.items', l: 'Lignes du parcours', t: 'liste' }, { k: 'c.logos', l: 'Couleur des logos', t: 'seg', options: [['couleur', 'Couleur'], ['nb', 'N&B (couleur au survol)'], ['blanc', 'Blanc'], ['noir', 'Noir']] },
       { k: 'c.tailleLogo', l: 'Taille des logos', t: 'range', min: 24, max: 140, unit: 'px' }],
     reseaux: [{ k: 'c.style', l: 'Affichage', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Icône + nom'], ['texte', 'Texte']] }, { k: 'c.taille', l: 'Taille des icônes', t: 'range', min: 14, max: 40, unit: 'px' },
       { t: 'action', l: 'Modifier la liste de mes réseaux', act: 'site-reseaux' }],
-    coordonnees: [{ k: 'c.email', l: 'E-mail', t: 'text' }, { k: 'c.telephone', l: 'Téléphone', t: 'text' }, { k: 'c.lieu', l: 'Ville / zone', t: 'text' }],
+    coordonnees: [{ k: 'c.email', l: 'E-mail', t: 'text' }, { k: 'c.telephone', l: 'Téléphone', t: 'text' }, { k: 'c.lieu', l: 'Ville / zone', t: 'text' },
+      { k: 'c.taille', m: 'c.tailleM', l: 'Taille de l’e-mail et du téléphone', t: 'range', min: 12, max: 48, unit: 'px' },
+      { t: 'note', l: 'Page trop large ? ✎ Section → Style → « Largeur sur mesure », ou tire la poignée ↔ à droite du contenu.' }],
     formulaire: [{ k: 'c.email', l: 'E-mail qui reçoit les messages', t: 'text' }, { k: 'c.formspree', l: 'Adresse Formspree (optionnel)', t: 'text', help: 'Sans adresse, le formulaire ouvre la messagerie du visiteur. Avec un compte gratuit formspree.io, tu reçois les messages par e-mail.' }],
     projets: [
       { k: 'c.filtres', l: 'Afficher les filtres par typologie', t: 'check', rerender: true },
@@ -1494,7 +1505,7 @@
       { k: 'c.afficherGenre', l: 'Afficher la typologie sous chaque projet', t: 'check' },
       { k: 'c.afficherRoles', l: 'Afficher mes rôles sous chaque projet', t: 'check' },
       { k: 'c.colonnes', m: 'c.colonnesM', l: 'Projets par ligne', t: 'range', min: 1, max: 4 },
-      { k: 'c.colonnesM', l: '📱 Projets par ligne (téléphone)', t: 'range', min: 1, max: 3, if: () => !MOB() },
+      { k: 'c.colonnesM', l: '📱 Projets par ligne (téléphone)', t: 'range', min: 1, max: 3, auto: 0, help: 'Auto = comme sur ordinateur (3 au maximum).', if: () => !MOB() },
       { k: 'c.ratio', l: 'Format des vignettes', t: 'select', options: RATIOS.slice(1) },
       { t: 'heading', l: 'Animations des vignettes' },
       { k: 'c.animEntree', l: 'Animation d’apparition', t: 'select', options: M.ANIMS },
@@ -2195,6 +2206,7 @@
       pied: [{ k: 'pied.afficher', l: 'Afficher le pied de page', t: 'check' }, { k: 'pied.texte', l: 'Texte après « © année + ton nom »', t: 'text', help: 'Exemple : © 2026 Yoann SIMONNEAU · Tous droits réservés' },
         { k: 'pied.reseaux', l: 'Afficher mes réseaux sociaux', t: 'check' }, { k: 'pied.reseauxStyle', l: 'Réseaux en bas de page', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Icône + nom'], ['texte', 'Texte']] }],
       mobile: [{ t: 'note', l: 'Réglages de base de la version téléphone. Pour changer un élément précis seulement sur téléphone : bouton 📱 Mobile en haut, puis règle l’élément.' },
+        { k: 'mobile.disposition', l: 'Disposition sur téléphone', t: 'seg', options: [['ordi', 'Comme l’ordinateur'], ['simple', 'Simplifiée']], help: '« Comme l’ordinateur » : mêmes colonnes et mêmes rangées de photos (3 au maximum par ligne). « Simplifiée » : 1 ou 2 colonnes, photos plus grandes. Chaque élément garde ses réglages 📱 si tu en as fait.' },
         { k: 'mobile.colonnes', l: 'Les sections en deux colonnes, sur téléphone', t: 'seg', options: [['cote', 'Côte à côte (comme l’ordinateur)'], ['empile', 'Empilées']] },
         { k: 'mobile.echelle', l: 'Taille des textes sur téléphone', t: 'range', min: 70, max: 115, unit: '%', auto: 90, help: 'Plus petit = plus de contenu visible d’un coup, comme sur ordinateur.' }],
       reseaux: [{ t: 'note', l: 'Les icônes (Instagram, YouTube, Vimeo, LinkedIn, TikTok, Facebook, X, Spotify, Behance, IMDb, SoundCloud…) se choisissent toutes seules d’après le lien.' },
@@ -2240,7 +2252,8 @@
         <li><b>Grouper</b> (titre + texte dans un joli cadre) : <b>⊞</b> dans la barre jaune, ou l’élément tout prêt <b>« Mon travail (encadré) »</b>. Choisis le cadre dans le panneau. <b>⊟</b> pour dégrouper.</li>
         <li><b>Galeries</b> (comme sur Portfoliobox) : ✎ de la galerie → choisis un <b>modèle</b> (Automatique, 2 par rangée, Deux-Un, Trois-Un, Carrés, Puzzle…) et le <b>format des photos</b> (format d’origine, 16:9, 4:3, 1:1…). Chaque rangée prend toute la largeur. Photo par photo : survole-la → <b>↵ Rangée</b> (commencer une rangée avec elle), <b>⤴ Rangée</b> (la remonter), <b>⠿</b> (la déplacer), « Format de cette photo » et <b>✋ Cadrer</b>.</li>
         <li><b>Petits éléments</b> (pastille, logo, ligne) : <b>clique dessus</b> pour garder sa barre d’outils, puis va tranquillement sur ⠿ ↑ ↓ ⧉ 🗑 (ou touche <b>Suppr</b>).</li>
-        <li><b>Gauche / droite</b> : réglages d’une section (✎ Section) → <b>Colonnes de la section : Deux colonnes</b>, puis glisse chaque élément à gauche ou à droite. Parcours : ✎ de la liste → <b>⇆ Projets à gauche | Formations à droite</b> ; une ligne se glisse d’une colonne à l’autre avec ⠿.</li>
+        <li><b>Gauche / droite</b> : réglages d’une section (✎ Section) → <b>Colonnes de la section : Deux colonnes</b>, puis glisse chaque élément à gauche ou à droite. <b>⇔</b> dans la barre d’un élément : il prend les deux colonnes (toute la largeur). Parcours : ✎ de la liste → <b>⇆ Projets à gauche | Formations à droite</b> ; une ligne se glisse d’une colonne à l’autre avec ⠿.</li>
+        <li><b>Téléphone</b> : ⚙ Réglages → 📱 Téléphone → « Disposition sur téléphone » : <b>Comme l’ordinateur</b> (mêmes colonnes, 3 au maximum) ou Simplifiée. Tes réglages 📱 élément par élément restent prioritaires.</li>
         <li><b>Largeur du site</b> : ⚙ Réglages → Général → « Largeur du site » (Toute la page, Large, Centré) et les marges sur les côtés.</li>
         <li><b>Ajouter un élément</b> : bouton <b>＋ Ajouter</b> en haut à gauche, puis glisse l’élément dans la page (ou clique dessus). Ou le rond jaune <b>+</b> sous un élément.</li>
         <li><b>Barre jaune</b> d’un élément : <b>✎</b> ses réglages (Contenu, Style, Texte, Animation) · <b>↑ ↓</b> · <b>⧉</b> dupliquer · <b>🗑</b> supprimer.</li>

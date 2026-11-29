@@ -151,19 +151,19 @@
     texte: { nom: 'Paragraphe', g: 'Texte', c: () => ({ html: '<p>Écris ton texte ici.</p>' }) },
     tags: { nom: 'Mots-clés', g: 'Texte', c: () => ({ tags: ['Production', 'Réalisation'] }) },
     image: { nom: 'Image', g: 'Médias', c: () => ({ img: { src: '' }, legende: '', legendeOn: false, largeur: 100, hauteur: 0 }) },
-    galerie: { nom: 'Galerie', g: 'Médias', c: () => ({ disposition: 'mosaique', rangees: 'auto', colonnes: 3, colonnesM: 2, espacement: 12, ratio: '4/3', hauteurRang: 300, hauteurBande: 440, defilementAuto: false, survol: '', images: [] }) },
+    galerie: { nom: 'Galerie', g: 'Médias', c: () => ({ disposition: 'mosaique', rangees: 'auto', colonnes: 3, colonnesM: '', espacement: 12, ratio: '4/3', hauteurRang: 300, hauteurBande: 440, defilementAuto: false, survol: '', images: [] }) },
     video: { nom: 'Vidéo', g: 'Médias', c: () => ({ url: '', poster: '', ratio: '16/9', legende: '', legendeOn: false }) },
     spotify: { nom: 'Spotify', g: 'Médias', c: () => ({ liens: [], taille: 'compact', colonnes: 1 }) },
     infos: { nom: 'Infos en lignes', g: 'Listes', c: () => ({ lignes: [{ label: 'Durée', valeur: '18 min' }, { label: 'Format', valeur: '2.35:1' }], colonnes: 1 }) },
     credits: { nom: 'Crédits', g: 'Listes', c: () => ({ lignes: [{ fonction: 'Réalisation', noms: 'Prénom NOM' }] }) },
-    liste: { nom: 'Parcours / formations', g: 'Listes', c: () => ({ items: [{ date: '2024', titre: 'Intitulé', sousTitre: 'École ou structure', html: '', logo: { src: '' }, lien: '' }], logos: 'nb', tailleLogo: 56 }) },
+    liste: { nom: 'Parcours / formations', g: 'Listes', c: () => ({ items: [{ date: '2024', titre: 'Intitulé', sousTitre: 'École ou structure', html: '', logo: { src: '' }, lien: '' }], logos: 'couleur', tailleLogo: 56 }) },
     boutons: { nom: 'Boutons', g: 'Actions', c: () => ({ boutons: [{ texte: 'Me contacter', type: 'page', cible: 'contact', style: 'plein' }] }) },
     document: { nom: 'Lien vers un document (CV…)', g: 'Actions', c: () => ({ texte: 'Télécharger mon CV', src: '', style: 'contour' }) },
     fichiers: { nom: 'Liste de téléchargements', g: 'Actions', c: () => ({ fichiers: [] }) },
     reseaux: { nom: 'Réseaux sociaux', g: 'Actions', c: () => ({ style: 'icones', taille: 22 }) },
-    coordonnees: { nom: 'Coordonnées', g: 'Actions', c: () => ({ email: '', telephone: '', lieu: '' }) },
+    coordonnees: { nom: 'Coordonnées', g: 'Actions', c: () => ({ email: '', telephone: '', lieu: '', taille: 22, tailleM: '' }) },
     formulaire: { nom: 'Formulaire de contact', g: 'Actions', c: () => ({ formspree: '', email: '' }) },
-    projets: { nom: 'Grille de projets', g: 'Projets', c: () => ({ filtres: true, tousLabel: 'Tous', ordreGenres: [], genre: '', colonnes: 2, colonnesM: 2, ratio: '16/9', animation: 'cinema', afficherGenre: true, afficherRoles: true, animEntree: 'fade-up', animDuree: 0.9, animEcart: 0.12, animSurvol: '', survolTexte: 'titre-cta', survolVoile: 45, survolDuree: 0.6 }) },
+    projets: { nom: 'Grille de projets', g: 'Projets', c: () => ({ filtres: true, tousLabel: 'Tous', ordreGenres: [], genre: '', colonnes: 2, colonnesM: '', ratio: '16/9', animation: 'cinema', afficherGenre: true, afficherRoles: true, animEntree: 'fade-up', animDuree: 0.9, animEcart: 0.12, animSurvol: '', survolTexte: 'titre-cta', survolVoile: 45, survolDuree: 0.6 }) },
     espace: { nom: 'Espace / ligne', g: 'Structure', c: () => ({ hauteur: 40, ligne: false, couleurLigne: '', epaisseur: 1, largeurLigne: 100 }) },
     // Un groupe rassemble plusieurs éléments (titre + texte…) dans un cadre, empilés ou côte à côte
     groupe: { nom: 'Groupe / encadré', g: 'Structure', c: () => ({ blocs: [M.bloc('titre', { texte: 'Titre', taille: 'bloc' }), M.bloc('texte', { html: '<p>Ton texte ici.</p>' })], disposition: 'pile', style: 'encadre', espace: 16, aligner: 'haut', empileM: '', auto: false }) }
@@ -280,7 +280,7 @@
     entete: { disposition: 'centre', masquerAuDefilement: true, majuscules: true },
     pied: { afficher: true, texte: 'Tous droits réservés', reseaux: true, reseauxStyle: 'icones' },
     reseaux: [], genres: [],
-    mobile: { colonnes: 'cote', echelle: 90 }
+    mobile: { colonnes: 'cote', echelle: 90, disposition: 'ordi' }
   });
 
   /* ---------- Modèles de pages ---------- */
@@ -503,6 +503,19 @@
         x.blocs.forEach(b => { if (b.k === 'projets' && +b.c.colonnesM === 1 && +b.c.colonnes >= 2) b.c.colonnesM = 2; });
       }));
       d.site.mobileV = 4;
+    }
+    // Une seule fois (v7) : logos du parcours toujours en couleur, page contact plus resserrée et centrée,
+    // et sur téléphone le même nombre de colonnes que sur ordinateur (« 2 » était le réglage par défaut)
+    if (!d.site.migV7) {
+      d.pages.forEach(p => M.arr(p.sections).forEach(x => {
+        const walk = list => list.forEach(b => { if (b.k === 'liste' && b.c.logos === 'nb') b.c.logos = 'couleur'; if (b.k === 'groupe') walk(M.arr(b.c.blocs)); });
+        walk(x.blocs);
+        const walk2 = list => list.forEach(b => { if ((b.k === 'projets' || b.k === 'galerie') && +b.c.colonnesM === 2) b.c.colonnesM = ''; if (b.k === 'groupe') walk2(M.arr(b.c.blocs)); });
+        walk2(x.blocs);
+        const contact = x.type === 'contact' || x.blocs.some(b => b.k === 'coordonnees' || b.k === 'formulaire');
+        if (contact && !x.s.largeur && !+x.s.largeurPx) x.s.largeurPx = 1040;
+      }));
+      d.site.migV7 = 1;
     }
     return d;
   };

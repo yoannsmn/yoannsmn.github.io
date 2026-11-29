@@ -117,3 +117,4 @@ html.is-edit .grp-ligne > .ed-empty { flex: 1; }
 .edo-t-top, .edo-t-bot { position: relative; }
 .edo-t-top::before, .edo-t-bot::before { content: ''; position: absolute; left: 0; right: 0; height: 4px; border-radius: 3px; background: #f5c518; z-index: 6; pointer-events: none; }
 .edo-t-top::before { top: -3px; } .edo-t-bot::before { bottom: -3px; }
+#edo .edo-bbar button.on { background: rgba(0, 0, 0, .22); border-radius: 6px; }

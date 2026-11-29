@@ -250,9 +250,9 @@
     const cap = c.legende || (EDIT && c.legendeOn) ? txt('p', 'one-cap', c.legende, p + '.c.legende', 'Légende') : '';
     return `<div class="img-box${hh ? ' has-h' : ''}${hm ? ' has-hm' : ''}"${vars ? ` style="${vars}"` : ''}>${figure(img, p + '.c.img', { cls: 'one', ratio: hh ? null : img.ratio, caption: false })}${cap}</div>`;
   };
-  BR.galerie = (b, p) => {
+  BR.galerie = (b, p, sec, d) => {
     const c = b.c, imgs = arr(c.images), disp = c.disposition || 'puzzle';
-    const cols = Math.max(1, Math.min(6, +c.colonnes || 3)), colsM = Math.max(1, Math.min(3, +c.colonnesM || 2));
+    const cols = Math.max(1, Math.min(6, +c.colonnes || 3)), colsM = Math.max(1, Math.min(3, +c.colonnesM || (mobSimple(d) ? 2 : cols)));
     if (!imgs.length) return empty('+ Ajouter des images à cette galerie', 'add-images');
     const vars = `--cols:${cols};--cols-m:${colsM};--gap:${+c.espacement >= 0 ? +c.espacement : 12}px;--ratio:${c.ratio && c.ratio !== 'auto' ? c.ratio : '4/3'};--row:${+c.hauteurRang || 220}px;--band:${+c.hauteurBande || 440}px`;
     const P = i => `${p}.c.images.${i}`;
@@ -300,9 +300,10 @@
   BR.coordonnees = b => {
     const c = b.c;
     if (!c.email && !c.telephone && !c.lieu) return empty('+ Ajoute ton e-mail, téléphone, ville (réglages de l’élément)');
-    return `${c.email ? `<a class="big-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}
-      ${c.telephone ? `<a class="contact-line" href="tel:${esc(String(c.telephone).replace(/[^\d+]/g, ''))}">${esc(c.telephone)}</a>` : ''}
-      ${c.lieu ? `<p class="contact-line muted">${esc(c.lieu)}</p>` : ''}`;
+    const sz = `--ct:${Math.max(10, Math.min(60, +c.taille || 22))}px${+c.tailleM ? `;--ctm:${Math.max(10, Math.min(48, +c.tailleM))}px` : ''}`;
+    return `<div class="coords" style="${sz}">${c.email ? `<a class="big-link co-l" href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}
+      ${c.telephone ? `<a class="big-link co-l" href="tel:${esc(String(c.telephone).replace(/[^\d+]/g, ''))}">${esc(c.telephone)}</a>` : ''}
+      ${c.lieu ? `<p class="contact-line muted">${esc(c.lieu)}</p>` : ''}</div>`;
   };
   BR.formulaire = (b, p, sec) => {
     const c = b.c;
@@ -367,7 +368,7 @@
     const filters = c.filtres !== false && !c.genre && (genres.length > 1 || EDIT)
       ? `<div class="filtres" role="tablist" aria-label="Filtrer par typologie"><button type="button" role="tab" class="on" aria-selected="true" data-g="">${esc(c.tousLabel || 'Tous')}</button>${genres.map(g => `<button type="button" role="tab" aria-selected="false" data-g="${esc(g)}"${EDIT && !used.includes(g) ? ' class="g-vide" title="Aucun projet publié dans cette typologie"' : ''}>${esc(g)}</button>`).join('')}${EDIT ? '<button type="button" class="ed-addg" data-act="genres" title="Ajouter, renommer, supprimer des typologies">+ Typologie</button>' : ''}</div>` : '';
     return `<div class="pj" data-projets data-ecart="${+c.animEcart >= 0 ? +c.animEcart : 0.12}">${filters}
-      <div class="grid pgrid" style="--cols:${Math.max(1, Math.min(4, +c.colonnes || 2))};--cols-m:${Math.max(1, Math.min(2, +c.colonnesM || 1))};--ratio:${esc(c.ratio || '16/9')}">
+      <div class="grid pgrid" style="--cols:${Math.max(1, Math.min(4, +c.colonnes || 2))};--cols-m:${Math.max(1, Math.min(3, +c.colonnesM || (mobSimple(d) ? 1 : Math.min(3, +c.colonnes || 2))))};--ratio:${esc(c.ratio || '16/9')}">
         ${list.map((x, i) => card(x, i, c)).join('') || '<p class="empty">Aucun projet pour le moment.</p>'}
       </div></div>`;
   };
@@ -459,6 +460,8 @@
   /* ---------- Mises en page des sections ---------- */
   const L = {};
   L.pile = (sec, d, page) => `<div class="stack${sec.s.encadre ? ' box-accent' : ''}">${stackOf(sec, d, page, allIdx(sec))}${emptyHint(sec)}</div>`;
+  // Téléphone « comme l'ordinateur » (par défaut) : mêmes colonnes, 3 au maximum. « Simplifiée » : 1 ou 2 colonnes.
+  const mobSimple = d => ((d && d.site && d.site.mobile) || {}).disposition === 'simple';
   const mobCols = (sec, d) => sec.c.empileM === 'oui' ? 'm-empile' : sec.c.empileM === 'non' ? 'm-cote' : ((d.site.mobile || {}).colonnes === 'empile' ? 'm-empile' : 'm-cote');
   const propM = c => +c.proportionM ? `;--propm:${Math.min(80, Math.max(20, +c.proportionM))}%` : '';
   L.colonnes = (sec, d, page) => {
@@ -577,6 +580,7 @@
     if (d.site.margesM !== '' && d.site.margesM != null && !isNaN(+d.site.margesM)) r.setProperty('--pad-site-m', +d.site.margesM + 'px'); else r.removeProperty('--pad-site-m');
     const mob = d.site.mobile || {};
     r.setProperty('--ms', Math.max(0.6, Math.min(1.2, (+mob.echelle || 90) / 100)));
+    root.classList.toggle('mo-simple', mob.disposition === 'simple');
     r.setProperty('--font', `'${t.police || 'Figtree'}', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`);
     r.setProperty('--font-titres', `'${t.policeTitres || t.police || 'Figtree'}', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`);
     document.body.classList.toggle('grain-on', t.grain !== false);
@@ -735,13 +739,14 @@
     if (!items.length || !W) return;
     const cs = getComputedStyle(g), gap = parseFloat(cs.columnGap) || 0, vm = document.documentElement.classList.contains('vm');
     const base = parseFloat(cs.getPropertyValue('--row')) || 220;
-    const target = (vm && parseFloat(cs.getPropertyValue('--row-m'))) || base * (vm ? 0.55 : 1);
+    const simple = document.documentElement.classList.contains('mo-simple'), capN = simple ? 2 : 3;
+    const target = (vm && parseFloat(cs.getPropertyValue('--row-m'))) || (vm ? (simple ? base * 0.55 : Math.max(70, base * W / 1300)) : base);
     const vh1 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh1')) || innerHeight / 100;
     const hmax = (vm ? +g.dataset.hmaxm : 0) || (+g.dataset.hmax ? +g.dataset.hmax * (vm ? 0.75 : 1) : vh1 * (vm ? 60 : 82));
     const ownM = vm && g.dataset.rowsm && g.dataset.rowsm !== 'ordi';
     let mode = ownM ? g.dataset.rowsm : (g.dataset.rows || 'auto');
-    const cap = vm && !g.dataset.rowsm; // téléphone, réglage automatique : 2 photos par rangée au maximum
-    if (cap && /^[\d-]+$/.test(mode)) mode = mode.split('-').map(n => Math.min(2, +n)).join('-');
+    const cap = vm && !g.dataset.rowsm; // téléphone, réglage automatique : comme l'ordinateur, 3 photos par rangée au maximum
+    if (cap && /^[\d-]+$/.test(mode)) mode = mode.split('-').map(n => Math.min(capN, +n)).join('-');
     const r = items.map(figRatio);
     const range = (a, n) => Array.from({ length: n }, (_, j) => a + j);
     // 1. Découpe en rangées
@@ -750,7 +755,7 @@
       let row = [], sum = 0;
       for (let i = from; i < items.length; i++) {
         row.push(i); sum += r[i];
-        if (sum * target + gap * (row.length - 1) >= W) { rows.push({ ix: row, full: true }); row = []; sum = 0; }
+        if (sum * target + gap * (row.length - 1) >= W || (cap && row.length >= capN)) { rows.push({ ix: row, full: true }); row = []; sum = 0; }
       }
       if (row.length) rows.push({ ix: row, full: rows.length === 0 || g.classList.contains('r-full') || sum * target + gap * (row.length - 1) >= W * 0.62, last: true });
     };
@@ -767,7 +772,7 @@
       let i = 0;
       for (const n of counts) { if (i >= items.length) break; const k = Math.min(n, items.length - i); rows.push({ ix: range(i, k), full: true }); i += k; }
       if (i < items.length) autoRows(i); // photos ajoutées après coup : rangées automatiques à la fin
-      if (cap) rows = rows.flatMap(row => row.ix.length <= 2 ? [row] : Array.from({ length: Math.ceil(row.ix.length / 2) }, (_, k) => ({ ix: row.ix.slice(k * 2, k * 2 + 2), full: true })));
+      if (cap) rows = rows.flatMap(row => row.ix.length <= capN ? [row] : Array.from({ length: Math.ceil(row.ix.length / capN) }, (_, k) => ({ ix: row.ix.slice(k * capN, k * capN + capN), full: true })));
     } else {
       const counts = mode.split('-').map(n => Math.max(1, +n || 1));
       let i = 0, k = 0;
