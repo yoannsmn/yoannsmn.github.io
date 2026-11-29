@@ -26,16 +26,12 @@ window.CONTENU = {
    "afficher": true,
    "texte": "Tous droits réservés",
    "reseaux": true,
-   "reseauxStyle": "icones"
+   "reseauxStyle": "icones-texte"
   },
   "reseaux": [
    {
     "nom": "Instagram",
     "url": "https://instagram.com/yoann_smn"
-   },
-   {
-    "nom": "Instagram 205.mp3",
-    "url": "https://instagram.com/205.mp3"
    },
    {
     "nom": "Linkedin",
@@ -519,7 +515,7 @@ window.CONTENU = {
     {
      "id": "suh42sh64",
      "type": "liste",
-     "layout": "deux",
+     "layout": "pile",
      "c": {
       "proportion": 80
      },
@@ -529,7 +525,7 @@ window.CONTENU = {
        "k": "document",
        "c": {
         "texte": "TÉLÉCHARGER MON CV",
-        "src": "",
+        "src": "documents/yoann-simonneau-cv-wuia2.pdf",
         "style": "contour"
        },
        "s": {
@@ -553,7 +549,7 @@ window.CONTENU = {
         "lettres": false
        },
        "s": {
-        "decalX": -166,
+        "decalX": 15,
         "decalY": ""
        },
        "t": {},
@@ -604,6 +600,18 @@ window.CONTENU = {
           "lien": ""
          },
          {
+          "date": "2026-2027",
+          "titre": "Formation Chargé de Production",
+          "sousTitre": "INA Campus",
+          "html": "",
+          "logo": {
+           "src": "images/bibliotheque/article-corporate-10820997-0105-456b-950-dx9pt.webp",
+           "nr": 1.95,
+           "nrs": "images/bibliotheque/article-corporate-10820997-0105-456b-950-dx9pt.webp"
+          },
+          "lien": ""
+         },
+         {
           "sousTitre": "OMIRA Films",
           "logo": {
            "src": "images/bibliotheque/sans-titre-314ew.webp",
@@ -626,44 +634,12 @@ window.CONTENU = {
            "nrs": "images/bibliotheque/cover-schjv.webp"
           },
           "lien": ""
-         }
-        ],
-        "logos": "couleur",
-        "tailleLogo": 56
-       },
-       "s": {
-        "decalX": -165,
-        "decalY": "",
-        "largeur": ""
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "g"
-      },
-      {
-       "id": "bgh1zm171",
-       "k": "liste",
-       "c": {
-        "items": [
-         {
-          "date": "2026 - 2027",
-          "titre": "Chargé de Production",
-          "sousTitre": "INA Campus",
-          "html": "",
-          "logo": {
-           "src": "images/bibliotheque/article-corporate-10820997-0105-456b-950-dx9pt.webp",
-           "nr": 1.95,
-           "nrs": "images/bibliotheque/article-corporate-10820997-0105-456b-950-dx9pt.webp"
-          },
-          "lien": ""
          },
          {
-          "date": "2019 - 2024",
-          "titre": "Ingénieur",
+          "date": "2019-2024",
+          "titre": "Ecole d'ingénieur",
           "sousTitre": "IPSA",
-          "html": "",
+          "html": "<p>Gestion de projets</p>",
           "logo": {
            "src": "images/bibliotheque/icon-dxawr.webp",
            "nr": 1,
@@ -676,15 +652,14 @@ window.CONTENU = {
         "tailleLogo": 56
        },
        "s": {
-        "largeur": "",
-        "decalX": -48,
-        "decalY": 148
+        "decalX": 15,
+        "decalY": "",
+        "largeur": ""
        },
        "t": {},
        "a": {
         "type": ""
-       },
-       "col": "d"
+       }
       }
      ],
      "s": {
@@ -745,8 +720,8 @@ window.CONTENU = {
         "largeur": 58,
         "pleine": false,
         "mt": 0,
-        "decalX": 154,
-        "decalY": -15
+        "decalX": 103,
+        "decalY": -16
        },
        "t": {},
        "a": {
@@ -768,7 +743,7 @@ window.CONTENU = {
         "liens": []
        },
        "s": {
-        "decalX": -187,
+        "decalX": -106,
         "decalY": ""
        },
        "t": {},
@@ -1091,28 +1066,34 @@ window.CONTENU = {
      "c": {},
      "blocs": [
       {
-       "id": "br43ubh65",
+       "id": "btz2869hv",
        "k": "galerie",
        "c": {
         "disposition": "mosaique",
+        "rangees": "auto",
         "colonnes": 3,
         "colonnesM": "",
         "espacement": 12,
-        "ratio": "4/3",
-        "hauteurRang": 220,
+        "ratio": "1.618/1",
+        "hauteurRang": 300,
         "hauteurBande": 440,
         "defilementAuto": false,
         "survol": "",
         "images": [
          {
-          "src": "images/bibliotheque/8-312zv.webp",
-          "nr": 2.2917,
-          "nrs": "images/bibliotheque/8-312zv.webp"
+          "src": "images/bibliotheque/4-30xac.webp",
+          "nr": 2.2964,
+          "nrs": "images/bibliotheque/4-30xac.webp"
          },
          {
           "src": "images/bibliotheque/6-3107c.webp",
           "nr": 2.2992,
           "nrs": "images/bibliotheque/6-3107c.webp"
+         },
+         {
+          "src": "images/bibliotheque/5-30yjf.webp",
+          "nr": 2.2993,
+          "nrs": "images/bibliotheque/5-30yjf.webp"
          },
          {
           "src": "images/bibliotheque/img-20260804-wa0018-4nsm2.webp",
@@ -1123,20 +1104,10 @@ window.CONTENU = {
           "src": "images/bibliotheque/7-311mn.webp",
           "nr": 2.2946,
           "nrs": "images/bibliotheque/7-311mn.webp"
-         },
-         {
-          "src": "images/bibliotheque/5-30yjf.webp",
-          "nr": 2.2993,
-          "nrs": "images/bibliotheque/5-30yjf.webp"
          }
-        ],
-        "rangees": "auto"
+        ]
        },
-       "s": {
-        "largeur": 91,
-        "decalX": 58,
-        "decalY": 52
-       },
+       "s": {},
        "t": {},
        "a": {
         "type": ""
@@ -1588,15 +1559,16 @@ window.CONTENU = {
      "c": {},
      "blocs": [
       {
-       "id": "b9rj8shey",
+       "id": "blsjuetyg",
        "k": "galerie",
        "c": {
-        "disposition": "grille",
+        "disposition": "mosaique",
+        "rangees": "auto",
         "colonnes": 3,
         "colonnesM": "",
-        "espacement": 39,
-        "ratio": "1.618/1",
-        "hauteurRang": 220,
+        "espacement": 34,
+        "ratio": "4/3",
+        "hauteurRang": 300,
         "hauteurBande": 440,
         "defilementAuto": false,
         "survol": "",
@@ -1616,14 +1588,9 @@ window.CONTENU = {
           "nr": 1.7778,
           "nrs": "images/bibliotheque/still-2026-09-04-221743-1-5-1-4uuoq.webp"
          }
-        ],
-        "rangees": "auto"
+        ]
        },
-       "s": {
-        "largeur": 94,
-        "decalX": 54,
-        "decalY": -8
-       },
+       "s": {},
        "t": {},
        "a": {
         "type": ""
@@ -1631,7 +1598,8 @@ window.CONTENU = {
       }
      ],
      "s": {
-      "largeur": "large"
+      "largeur": "large",
+      "largeurPx": ""
      },
      "a": {
       "type": "zoom-in",
@@ -1806,15 +1774,16 @@ window.CONTENU = {
      "c": {},
      "blocs": [
       {
-       "id": "bt5uvuh65",
+       "id": "babpsmwz4",
        "k": "galerie",
        "c": {
-        "disposition": "grille",
+        "disposition": "mosaique",
+        "rangees": "auto",
         "colonnes": 3,
         "colonnesM": "",
-        "espacement": 26,
-        "ratio": "1.618/1",
-        "hauteurRang": 220,
+        "espacement": 12,
+        "ratio": "4/3",
+        "hauteurRang": 300,
         "hauteurBande": 440,
         "defilementAuto": false,
         "survol": "",
@@ -1825,19 +1794,9 @@ window.CONTENU = {
           "nrs": "images/bibliotheque/still-2026-09-04-221806-1-7-1-4uxmc.webp"
          },
          {
-          "src": "images/bibliotheque/still-2026-09-04-230610-1-4-1-4v3ht.webp",
-          "nr": 1.7778,
-          "nrs": "images/bibliotheque/still-2026-09-04-230610-1-4-1-4v3ht.webp"
-         },
-         {
           "src": "images/bibliotheque/whatsapp-image-2026-10-23-at-18-41-12-4xa91.webp",
           "nr": 1.7778,
           "nrs": "images/bibliotheque/whatsapp-image-2026-10-23-at-18-41-12-4xa91.webp"
-         },
-         {
-          "src": "images/bibliotheque/still-2026-09-04-221758-1-6-1-4uw5p.webp",
-          "nr": 1.7778,
-          "nrs": "images/bibliotheque/still-2026-09-04-221758-1-6-1-4uw5p.webp"
          },
          {
           "src": "images/bibliotheque/still-2026-09-04-221825-1-12-1-4v1us.webp",
@@ -1845,18 +1804,23 @@ window.CONTENU = {
           "nrs": "images/bibliotheque/still-2026-09-04-221825-1-12-1-4v1us.webp"
          },
          {
+          "src": "images/bibliotheque/still-2026-09-04-230610-1-4-1-4v3ht.webp",
+          "nr": 1.7778,
+          "nrs": "images/bibliotheque/still-2026-09-04-230610-1-4-1-4v3ht.webp"
+         },
+         {
+          "src": "images/bibliotheque/still-2026-09-04-221758-1-6-1-4uw5p.webp",
+          "nr": 1.7778,
+          "nrs": "images/bibliotheque/still-2026-09-04-221758-1-6-1-4uw5p.webp"
+         },
+         {
           "src": "images/bibliotheque/still-2026-09-04-221819-1-10-1-4v09f.webp",
           "nr": 1.7778,
           "nrs": "images/bibliotheque/still-2026-09-04-221819-1-10-1-4v09f.webp"
          }
-        ],
-        "rangees": "auto"
+        ]
        },
-       "s": {
-        "largeur": 90,
-        "decalX": 95,
-        "decalY": -22
-       },
+       "s": {},
        "t": {},
        "a": {
         "type": ""
@@ -2096,53 +2060,6 @@ window.CONTENU = {
         "type": ""
        },
        "col": "d"
-      },
-      {
-       "id": "bf4w60g44",
-       "k": "reseaux",
-       "c": {
-        "style": "icones",
-        "taille": 40,
-        "source": "choix",
-        "choix": [
-         "https://instagram.com/205.mp3"
-        ],
-        "liens": [
-         {
-          "nom": "",
-          "url": ""
-         }
-        ]
-       },
-       "s": {
-        "largeur": 19,
-        "align": "center",
-        "mt": 71
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "g"
-      },
-      {
-       "id": "bcla8n6me",
-       "k": "pastille",
-       "c": {
-        "texte": "Studio 205",
-        "textes": [
-         "Studio 205"
-        ]
-       },
-       "s": {
-        "align": "center",
-        "largeur": 38
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "g"
       }
      ],
      "s": {
@@ -3396,6 +3313,10 @@ window.CONTENU = {
   }
  ],
  "documents": [
+  {
+   "src": "documents/yoann-simonneau-cv-wuia2.pdf",
+   "nom": "Yoann Simonneau - CV"
+  },
   {
    "src": "documents/simonneau-yoann-c4m9r.pdf",
    "nom": "SIMONNEAU Yoann"
