@@ -31,6 +31,10 @@ window.CONTENU = {
   "reseaux": [
    {
     "nom": "Instagram",
+    "url": "https://instagram.com/yoann_smn"
+   },
+   {
+    "nom": "Instagram",
     "url": "https://instagram.com/205.mp3"
    },
    {
@@ -40,20 +44,22 @@ window.CONTENU = {
   ],
   "genres": [
    "Court-métrage",
-   "Mini-série",
-   "Clip",
    "Publicité",
-   "Album"
+   "Album",
+   "Mini-série",
+   "Clip"
   ],
   "mobile": {
    "colonnes": "cote",
-   "echelle": 90
+   "echelle": 90,
+   "disposition": "ordi"
   },
   "genresInit": true,
   "mobileV": 4,
   "largeurSite": "pleine",
   "marges": "",
-  "margesM": ""
+  "margesM": "",
+  "migV7": 1
  },
  "pages": [
   {
@@ -69,13 +75,14 @@ window.CONTENU = {
      "c": {
       "media": {
        "type": "image",
-       "src": "images/accueil/img-20260605-wa0015-nbz39.webp",
+       "src": "images/bibliotheque/dsc02416-s5soz-rognee-s69w9.webp",
        "video": "",
-       "nr": 1.5009,
-       "nrs": "images/accueil/img-20260605-wa0015-nbz39.webp",
-       "posX": 54
+       "nr": 1.772,
+       "nrs": "images/bibliotheque/dsc02416-s5soz-rognee-s69w9.webp",
+       "posX": 28,
+       "posY": 94
       },
-      "hauteur": 34,
+      "hauteur": 68,
       "pos": {
        "x": 50,
        "y": 50
@@ -84,10 +91,10 @@ window.CONTENU = {
       "largeurTexte": 640,
       "superposition": {
        "couleur": "#000000",
-       "opacite": 37,
+       "opacite": 32,
        "degrade": true
       },
-      "hauteurM": 24
+      "hauteurM": 28
      },
      "blocs": [
       {
@@ -168,7 +175,7 @@ window.CONTENU = {
         "ordreGenres": [],
         "genre": "",
         "colonnes": 2,
-        "colonnesM": 2,
+        "colonnesM": "",
         "ratio": "16/9",
         "animation": "cinema",
         "afficherGenre": true,
@@ -278,7 +285,7 @@ window.CONTENU = {
        "c": {
         "disposition": "mosaique",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 12,
         "ratio": "4/3",
         "hauteurRang": 220,
@@ -355,7 +362,7 @@ window.CONTENU = {
        "c": {
         "disposition": "mosaique",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 12,
         "ratio": "4/3",
         "hauteurRang": 220,
@@ -555,31 +562,67 @@ window.CONTENU = {
        "c": {
         "items": [
          {
-          "sousTitre": "",
+          "sousTitre": "Indépendant",
           "logo": {
            "src": "images/bibliotheque/still-2026-09-04-221806-1-7-1-4uxmc.webp",
            "nr": 1.7778,
            "nrs": "images/bibliotheque/still-2026-09-04-221806-1-7-1-4uxmc.webp"
           },
           "lien": "",
-          "date": "2024 — 2025",
-          "titre": "2072 - Echos du Futur",
-          "html": "<p>Réalisation et production d'une mini-série en 8 épisodes.</p>"
+          "date": "2026",
+          "titre": "2072 - Echos du Futur (En cours)",
+          "html": "<p>Réalisation et production d'une mini-série en 8 épisodes.&nbsp;</p>"
          },
          {
-          "sousTitre": "Association Omira Films",
+          "date": "2026",
+          "titre": "SUMMIT'S CALL (TNF x INOXTAG)",
+          "sousTitre": "AGB House",
+          "html": "",
+          "logo": {
+           "src": "images/bibliotheque/1-1-dsc04166-pgegd.webp",
+           "nr": 1.5,
+           "nrs": "images/bibliotheque/1-1-dsc04166-pgegd.webp"
+          },
+          "lien": ""
+         },
+         {
+          "date": "2026",
+          "titre": "RÉSONANCES",
+          "sousTitre": "OMIRA Films",
+          "html": "<p>Production d'un moyen métrage SF (40 min)</p>",
+          "logo": {
+           "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp",
+           "nr": 2.3597,
+           "nrs": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp"
+          },
+          "lien": ""
+         },
+         {
+          "sousTitre": "OMIRA Films",
           "logo": {
            "src": "images/bibliotheque/sans-titre-314ew.webp",
            "nr": 0.7475,
            "nrs": "images/bibliotheque/sans-titre-314ew.webp"
           },
           "lien": "",
-          "date": "2024",
+          "date": "2026",
           "titre": "FRÈRES",
           "html": "<p>Production du court métrage d&#39;Arthur GEOFFROY.</p>"
+         },
+         {
+          "date": "2025",
+          "titre": "NEURONA",
+          "sousTitre": "Studio 205",
+          "html": "",
+          "logo": {
+           "src": "images/bibliotheque/cover-schjv.webp",
+           "nr": 0.9871,
+           "nrs": "images/bibliotheque/cover-schjv.webp"
+          },
+          "lien": ""
          }
         ],
-        "logos": "nb",
+        "logos": "couleur",
         "tailleLogo": 56
        },
        "s": {
@@ -623,7 +666,7 @@ window.CONTENU = {
           "lien": ""
          }
         ],
-        "logos": "nb",
+        "logos": "couleur",
         "tailleLogo": 56
        },
        "s": {
@@ -688,7 +731,9 @@ window.CONTENU = {
        "c": {
         "email": "yoann.simonneau14@gmail.com",
         "telephone": "+33 6 95 88 86 57",
-        "lieu": "Paris, France"
+        "lieu": "Paris, France",
+        "taille": 20,
+        "tailleM": ""
        },
        "s": {
         "largeur": 58,
@@ -814,11 +859,11 @@ window.CONTENU = {
        "id": "bgkg5pxpv",
        "k": "galerie",
        "c": {
-        "disposition": "puzzle",
+        "disposition": "grille",
         "colonnes": 3,
         "colonnesM": 3,
         "espacement": 23,
-        "ratio": "4/3",
+        "ratio": "1.618/1",
         "hauteurRang": 220,
         "hauteurBande": 440,
         "defilementAuto": false,
@@ -840,7 +885,8 @@ window.CONTENU = {
           "nrs": "images/bibliotheque/3-30vpr.webp"
          }
         ],
-        "rangees": "auto"
+        "rangees": "auto",
+        "espacementM": 12
        },
        "s": {},
        "t": {},
@@ -1016,7 +1062,8 @@ window.CONTENU = {
       }
      ],
      "s": {
-      "pb": 0
+      "pb": 0,
+      "ptM": 0
      },
      "a": {
       "type": "",
@@ -1037,7 +1084,7 @@ window.CONTENU = {
        "c": {
         "disposition": "mosaique",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 12,
         "ratio": "4/3",
         "hauteurRang": 220,
@@ -1395,7 +1442,7 @@ window.CONTENU = {
         "disposition": "grille",
         "rangees": "auto",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 53,
         "ratio": "1.618/1",
         "hauteurRang": 300,
@@ -1496,12 +1543,24 @@ window.CONTENU = {
        "a": {
         "type": ""
        }
+      },
+      {
+       "id": "b4y22w9gj",
+       "k": "soustitre",
+       "c": {
+        "texte": "(En cours de production)"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
       }
      ],
      "s": {
       "align": "center",
       "pt": 36,
-      "pb": 24
+      "pb": 0
      },
      "a": {
       "type": "",
@@ -1522,7 +1581,7 @@ window.CONTENU = {
        "c": {
         "disposition": "grille",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 39,
         "ratio": "1.618/1",
         "hauteurRang": 220,
@@ -1740,7 +1799,7 @@ window.CONTENU = {
        "c": {
         "disposition": "grille",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 26,
         "ratio": "1.618/1",
         "hauteurRang": 220,
@@ -1887,7 +1946,7 @@ window.CONTENU = {
        "c": {
         "disposition": "grille",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 41,
         "ratio": "1.618/1",
         "hauteurRang": 220,
@@ -2146,7 +2205,7 @@ window.CONTENU = {
         "disposition": "mosaique",
         "rangees": "3-1",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 60,
         "ratio": "1.618/1",
         "hauteurRang": 300,
@@ -2221,7 +2280,22 @@ window.CONTENU = {
      "c": {},
      "blocs": [
       {
-       "id": "bnp14rh65",
+       "id": "beyt58h65",
+       "k": "titre",
+       "c": {
+        "texte": "DEPARTURE",
+        "niveau": "h1",
+        "taille": "page",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "bg4788uiv",
        "k": "pastille",
        "c": {
         "texte": "Clip",
@@ -2236,25 +2310,10 @@ window.CONTENU = {
        }
       },
       {
-       "id": "beyt58h65",
-       "k": "titre",
-       "c": {
-        "texte": "TITRE DU PROJET 4",
-        "niveau": "h1",
-        "taille": "page",
-        "lettres": false
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
        "id": "bfk5hhh65",
        "k": "soustitre",
        "c": {
-        "texte": "Sous-titre à compléter"
+        "texte": "(En cours de production)"
        },
        "s": {},
        "t": {},
@@ -2265,8 +2324,8 @@ window.CONTENU = {
      ],
      "s": {
       "align": "center",
-      "pt": 36,
-      "pb": 24
+      "pt": 24,
+      "pb": 0
      },
      "a": {
       "type": "",
@@ -2337,7 +2396,7 @@ window.CONTENU = {
    "menu": false,
    "navigation": true,
    "carte": {
-    "vignette": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-1-slio9.webp",
+    "vignette": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-rx3ij.webp",
     "genre": "Court-métrage",
     "genres": [
      "Court-métrage"
@@ -2411,7 +2470,7 @@ window.CONTENU = {
        "c": {
         "disposition": "grille",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 29,
         "ratio": "1.618/1",
         "hauteurRang": 220,
@@ -2639,7 +2698,7 @@ window.CONTENU = {
         "disposition": "mosaique",
         "rangees": "auto",
         "colonnes": 3,
-        "colonnesM": 2,
+        "colonnesM": "",
         "espacement": 12,
         "ratio": "4/3",
         "hauteurRang": 300,
@@ -2697,6 +2756,26 @@ window.CONTENU = {
   }
  ],
  "bibliotheque": [
+  {
+   "src": "images/bibliotheque/cover-schjv.webp",
+   "nom": "COVER"
+  },
+  {
+   "src": "images/bibliotheque/dsc02414-s829x.webp",
+   "nom": "DSC02414"
+  },
+  {
+   "src": "images/bibliotheque/dsc02416-s5soz-rognee-s69w9.webp",
+   "nom": "DSC02416 (rognée)"
+  },
+  {
+   "src": "images/bibliotheque/dsc02416-s5soz.webp",
+   "nom": "DSC02416"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-rx3ij.webp",
+   "nom": "resonances · whatsapp-image-2026-11-09-at-18-54-01-1-slio9 (rognée)"
+  },
   {
    "src": "images/bibliotheque/icon-dxawr.webp",
    "nom": "icon"
