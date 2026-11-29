@@ -53,7 +53,10 @@ window.CONTENU = {
    "colonnes": "cote",
    "echelle": 90,
    "disposition": "ordi",
-   "mode": "identique"
+   "mode": "hybride",
+   "accueil": "adapte",
+   "largeur": 800,
+   "texteMin": 13
   },
   "genresInit": true,
   "mobileV": 4,
@@ -61,7 +64,8 @@ window.CONTENU = {
   "marges": "",
   "margesM": "",
   "migV7": 1,
-  "largeurRef": "1680"
+  "largeurRef": "1680",
+  "migV9": 1
  },
  "pages": [
   {
@@ -81,7 +85,7 @@ window.CONTENU = {
        "video": "",
        "nr": 1.772,
        "nrs": "images/bibliotheque/dsc02416-s5soz-rognee-s69w9.webp",
-       "posX": 28,
+       "posX": 30,
        "posY": 94
       },
       "hauteur": 68,
@@ -96,7 +100,7 @@ window.CONTENU = {
        "opacite": 32,
        "degrade": true
       },
-      "hauteurM": 28
+      "hauteurM": 45
      },
      "blocs": [
       {
@@ -1130,8 +1134,8 @@ window.CONTENU = {
        },
        "s": {
         "largeur": 91,
-        "decalX": 85,
-        "decalY": ""
+        "decalX": 58,
+        "decalY": 52
        },
        "t": {},
        "a": {
@@ -2271,6 +2275,371 @@ window.CONTENU = {
    ]
   },
   {
+   "id": "nouveau-projet",
+   "titre": "RéSONANCES",
+   "type": "projet",
+   "menu": false,
+   "navigation": true,
+   "carte": {
+    "vignette": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-rx3ij.webp",
+    "genre": "Court-métrage",
+    "genres": [
+     "Court-métrage"
+    ],
+    "roles": [
+     "Producteur - Directeur de Production"
+    ],
+    "animation": "",
+    "animSurvol": "",
+    "sousTitre": ""
+   },
+   "sections": [
+    {
+     "id": "s6jo01qls",
+     "type": "entete",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "bvwmnnqls",
+       "k": "titre",
+       "c": {
+        "texte": "RÉSONANCES",
+        "niveau": "h1",
+        "taille": "page",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "bu0iunqls",
+       "k": "pastille",
+       "c": {
+        "texte": "Moyen métrage",
+        "textes": [
+         "Moyen métrage"
+        ]
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "align": "center",
+      "pt": 36,
+      "pb": 24
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "s8dtx957l",
+     "type": "galerie",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "b3rp1r57l",
+       "k": "galerie",
+       "c": {
+        "disposition": "grille",
+        "colonnes": 3,
+        "colonnesM": "",
+        "espacement": 29,
+        "ratio": "1.618/1",
+        "hauteurRang": 220,
+        "hauteurBande": 440,
+        "defilementAuto": false,
+        "survol": "",
+        "images": [
+         {
+          "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp",
+          "nr": 2.3597,
+          "nrs": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp",
+          "superposition": {
+           "opacite": 3
+          }
+         },
+         {
+          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-45-slnls.webp",
+          "nr": 2.1277,
+          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-45-slnls.webp",
+          "superposition": {
+           "opacite": 25
+          }
+         },
+         {
+          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-48-slrab.webp",
+          "nr": 2.1248,
+          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-48-slrab.webp",
+          "superposition": {
+           "opacite": 19
+          }
+         }
+        ],
+        "rangees": "auto"
+       },
+       "s": {
+        "largeur": ""
+       },
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "pb": 0,
+      "pt": 0
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "swbfq7qls",
+     "type": "fiche",
+     "layout": "deux",
+     "c": {
+      "proportion": 57
+     },
+     "blocs": [
+      {
+       "id": "boczhaqls",
+       "k": "texte",
+       "c": {
+        "html": "<h2>Pourquoi ne pas vivre l’éternité auprès des vôtres ?</h2><p>Vous pourriez garder vos proches près de vous, sans vous soucier de leur santé, de leur souffrance ou du jour où vous devrez les laisser partir. Même si l’idée peut paraître attrayante au premier abord, au fond, vous savez pertinemment que quelque chose ne tournerait pas rond.</p><p>Nous sommes à l’aube de révolutions technologiques dans le domaine de la santé, de la transgénèse ou encore de l’IA, qui soulèvent de nombreuses questions éthiques, et pourtant personne n’approfondit réellement les conséquences que pourraient avoir ces avancées. Certaines personnes refusent de se poser ces questions car elles sacrifieraient tout pour atteindre leurs ambitions, mais jusqu’où irons-nous pour conserver ceux que l’on aime ? Et à partir de quel moment vouloir préserver la vie revient-il à la dénaturer ? C’est précisément dans ce contexte que s’inscrit Résonances.</p><p>Arthur Geoffroy réussit à aborder ces enjeux par l'intime. Plutôt que de construire un récit uniquement centré sur l’expérience scientifique, il nous fait vivre ses conséquences à travers le regard d’un personnage qui ne comprend pas le monde qui l’entoure. Le spectateur découvre cette réalité en même temps que lui, avec la même incompréhension et le même malaise. En reprenant les codes d’aujourd’hui, Arthur parvient à faire écho à nos angoisses actuelles, car nous sommes de plus en plus connectés mais nous n’avons jamais été aussi seuls, de plus en plus protégés mais nous n’avons jamais eu aussi peur.</p><p>La force de ce film réside pour moi dans cette ambiance liminaire qui serait dépeinte, entre le réel et l’irréel, un monde où tout paraît familier mais qui garde constamment quelque chose d’étrange. C’est sur cette nuance qu’Arthur joue, en plus d’y ajouter son vécu mêlé aux histoires familiales comme il sait si bien le faire, et c’est pourquoi je lui fais entièrement confiance sur ce projet. Il reste désormais à lui trouver les moyens de ses ambitions ainsi qu’un public qui se prêtera, sans aucun doute, aux questions existentielles qu’il soulève dans ce film.</p>"
+       },
+       "s": {
+        "largeur": ""
+       },
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "g"
+      },
+      {
+       "id": "btetdmqls",
+       "k": "credits",
+       "c": {
+        "lignes": [
+         {
+          "fonction": "Production",
+          "noms": "OMIRA Films"
+         },
+         {
+          "fonction": "Réalisateur",
+          "noms": "Arthur GEOFFROY"
+         },
+         {
+          "fonction": "Producteur",
+          "noms": "Yoann SIMONNEAU"
+         },
+         {
+          "fonction": "Directrice de la photographie",
+          "noms": "Rachel LEGER"
+         },
+         {
+          "fonction": "Comédien-nes",
+          "noms": "Clément FLEURY - Olivia FARCET - Irène CAZANAVE - Vincent CHOLLET  - Gilbert COUDURIER - Ludovic NANKO"
+         },
+         {
+          "fonction": "Equipe technique",
+          "noms": "Léa ARDITTI - Alix SITOLEUX - Laurine JOLY - Néhémie DUFOUR - Julien GUESDON - Sara VUOLLE - Alice XXX - Ulysse GASTELAIS - Nicolas GAILHOUSTE - Lory DANYALIAN - Elona BOUVY - Loïc DAYANT - Ambre le COMPAGNON - Backary DEMBELE - Tom CHOQUART - Tanaïs del MORAL - Morgane MANDON"
+         },
+         {
+          "fonction": "Post-Production",
+          "noms": "Théo CAUCHY - Nicolas GAILHOUSTE - Johan JOALLAND"
+         }
+        ]
+       },
+       "s": {
+        "largeur": ""
+       },
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "d"
+      },
+      {
+       "id": "bnizauqls",
+       "k": "infos",
+       "c": {
+        "lignes": [
+         {
+          "label": "Durée",
+          "valeur": "40 min"
+         },
+         {
+          "label": "Format",
+          "valeur": "2.35:1"
+         }
+        ],
+        "colonnes": 1
+       },
+       "s": {
+        "decalX": "",
+        "decalY": 23
+       },
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "d"
+      }
+     ],
+     "s": {},
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "s5lrlfqls",
+     "type": "encadre",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "btdr9uqls",
+       "k": "titre",
+       "c": {
+        "texte": "Mon travail sur le projet",
+        "niveau": "h2",
+        "taille": "texte",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "bf7mbrqls",
+       "k": "surtitre",
+       "c": {
+        "texte": "PRODUCTEUR - DIRECTEUR DE PRODUCTION - DISTRIBUTION"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "btp0aqqls",
+       "k": "texte",
+       "c": {
+        "html": "<p></p><ul><li>Coordination des équipes et différents départements</li><li>Elaboration du budget global et détaillé</li><li>Planning général et détaillé</li><li>Recherche de lieux et négociation des prix</li><li>Recrutements</li><li>Supervision production et post-production</li><li>Gestion des autorisations de tournage, locations matériel, transports, chartes VHSS</li><li>Recherche de festivals et diffuseurs</li></ul><p></p>"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "encadre": true,
+      "pb": 0,
+      "pt": 0
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "solqgmnim",
+     "type": "galerie",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "buxe5ynim",
+       "k": "galerie",
+       "c": {
+        "disposition": "mosaique",
+        "rangees": "auto",
+        "colonnes": 3,
+        "colonnesM": "",
+        "espacement": 12,
+        "ratio": "4/3",
+        "hauteurRang": 300,
+        "hauteurBande": 440,
+        "defilementAuto": false,
+        "survol": "",
+        "images": [
+         {
+          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-47-slpx0.webp",
+          "nr": 2.1136,
+          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-47-slpx0.webp"
+         },
+         {
+          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-46-sloq7.webp",
+          "nr": 2.1164,
+          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-46-sloq7.webp"
+         },
+         {
+          "src": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-slmf9.webp",
+          "nr": 2.2957,
+          "nrs": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-slmf9.webp"
+         },
+         {
+          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-49-slsjt.webp",
+          "nr": 2.122,
+          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-49-slsjt.webp"
+         },
+         {
+          "src": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-3-sll4b.webp",
+          "nr": 2.3632,
+          "nrs": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-3-sll4b.webp"
+         }
+        ]
+       },
+       "s": {
+        "mt": 0
+       },
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "pt": 27
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    }
+   ]
+  },
+  {
    "id": "projet-4",
    "titre": "DEPARTURE",
    "type": "projet",
@@ -2642,371 +3011,6 @@ window.CONTENU = {
       }
      ],
      "s": {},
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    }
-   ]
-  },
-  {
-   "id": "nouveau-projet",
-   "titre": "RéSONANCES",
-   "type": "projet",
-   "menu": false,
-   "navigation": true,
-   "carte": {
-    "vignette": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-rx3ij.webp",
-    "genre": "Court-métrage",
-    "genres": [
-     "Court-métrage"
-    ],
-    "roles": [
-     "Producteur - Directeur de Production"
-    ],
-    "animation": "",
-    "animSurvol": "",
-    "sousTitre": ""
-   },
-   "sections": [
-    {
-     "id": "s6jo01qls",
-     "type": "entete",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "bvwmnnqls",
-       "k": "titre",
-       "c": {
-        "texte": "RÉSONANCES",
-        "niveau": "h1",
-        "taille": "page",
-        "lettres": false
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "bu0iunqls",
-       "k": "pastille",
-       "c": {
-        "texte": "Moyen métrage",
-        "textes": [
-         "Moyen métrage"
-        ]
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "align": "center",
-      "pt": 36,
-      "pb": 24
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "s8dtx957l",
-     "type": "galerie",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "b3rp1r57l",
-       "k": "galerie",
-       "c": {
-        "disposition": "grille",
-        "colonnes": 3,
-        "colonnesM": "",
-        "espacement": 29,
-        "ratio": "1.618/1",
-        "hauteurRang": 220,
-        "hauteurBande": 440,
-        "defilementAuto": false,
-        "survol": "",
-        "images": [
-         {
-          "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp",
-          "nr": 2.3597,
-          "nrs": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp",
-          "superposition": {
-           "opacite": 3
-          }
-         },
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-45-slnls.webp",
-          "nr": 2.1277,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-45-slnls.webp",
-          "superposition": {
-           "opacite": 25
-          }
-         },
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-48-slrab.webp",
-          "nr": 2.1248,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-48-slrab.webp",
-          "superposition": {
-           "opacite": 19
-          }
-         }
-        ],
-        "rangees": "auto"
-       },
-       "s": {
-        "largeur": ""
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "pb": 0,
-      "pt": 0
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "swbfq7qls",
-     "type": "fiche",
-     "layout": "deux",
-     "c": {
-      "proportion": 57
-     },
-     "blocs": [
-      {
-       "id": "boczhaqls",
-       "k": "texte",
-       "c": {
-        "html": "<h2>Pourquoi ne pas vivre l’éternité auprès des vôtres ?</h2><p>Vous pourriez garder vos proches près de vous, sans vous soucier de leur santé, de leur souffrance ou du jour où vous devrez les laisser partir. Même si l’idée peut paraître attrayante au premier abord, au fond, vous savez pertinemment que quelque chose ne tournerait pas rond.</p><p>Nous sommes à l’aube de révolutions technologiques dans le domaine de la santé, de la transgénèse ou encore de l’IA, qui soulèvent de nombreuses questions éthiques, et pourtant personne n’approfondit réellement les conséquences que pourraient avoir ces avancées. Certaines personnes refusent de se poser ces questions car elles sacrifieraient tout pour atteindre leurs ambitions, mais jusqu’où irons-nous pour conserver ceux que l’on aime ? Et à partir de quel moment vouloir préserver la vie revient-il à la dénaturer ? C’est précisément dans ce contexte que s’inscrit Résonances.</p><p>Arthur Geoffroy réussit à aborder ces enjeux par l'intime. Plutôt que de construire un récit uniquement centré sur l’expérience scientifique, il nous fait vivre ses conséquences à travers le regard d’un personnage qui ne comprend pas le monde qui l’entoure. Le spectateur découvre cette réalité en même temps que lui, avec la même incompréhension et le même malaise. En reprenant les codes d’aujourd’hui, Arthur parvient à faire écho à nos angoisses actuelles, car nous sommes de plus en plus connectés mais nous n’avons jamais été aussi seuls, de plus en plus protégés mais nous n’avons jamais eu aussi peur.</p><p>La force de ce film réside pour moi dans cette ambiance liminaire qui serait dépeinte, entre le réel et l’irréel, un monde où tout paraît familier mais qui garde constamment quelque chose d’étrange. C’est sur cette nuance qu’Arthur joue, en plus d’y ajouter son vécu mêlé aux histoires familiales comme il sait si bien le faire, et c’est pourquoi je lui fais entièrement confiance sur ce projet. Il reste désormais à lui trouver les moyens de ses ambitions ainsi qu’un public qui se prêtera, sans aucun doute, aux questions existentielles qu’il soulève dans ce film.</p>"
-       },
-       "s": {
-        "largeur": ""
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "g"
-      },
-      {
-       "id": "btetdmqls",
-       "k": "credits",
-       "c": {
-        "lignes": [
-         {
-          "fonction": "Production",
-          "noms": "OMIRA Films"
-         },
-         {
-          "fonction": "Réalisateur",
-          "noms": "Arthur GEOFFROY"
-         },
-         {
-          "fonction": "Producteur",
-          "noms": "Yoann SIMONNEAU"
-         },
-         {
-          "fonction": "Directrice de la photographie",
-          "noms": "Rachel LEGER"
-         },
-         {
-          "fonction": "Comédien-nes",
-          "noms": "Clément FLEURY - Olivia FARCET - Irène CAZANAVE - Vincent CHOLLET  - Gilbert COUDURIER - Ludovic NANKO"
-         },
-         {
-          "fonction": "Equipe technique",
-          "noms": "Léa ARDITTI - Alix SITOLEUX - Laurine JOLY - Néhémie DUFOUR - Julien GUESDON - Sara VUOLLE - Alice XXX - Ulysse GASTELAIS - Nicolas GAILHOUSTE - Lory DANYALIAN - Elona BOUVY - Loïc DAYANT - Ambre le COMPAGNON - Backary DEMBELE - Tom CHOQUART - Tanaïs del MORAL - Morgane MANDON"
-         },
-         {
-          "fonction": "Post-Production",
-          "noms": "Théo CAUCHY - Nicolas GAILHOUSTE - Johan JOALLAND"
-         }
-        ]
-       },
-       "s": {
-        "largeur": ""
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "d"
-      },
-      {
-       "id": "bnizauqls",
-       "k": "infos",
-       "c": {
-        "lignes": [
-         {
-          "label": "Durée",
-          "valeur": "40 min"
-         },
-         {
-          "label": "Format",
-          "valeur": "2.35:1"
-         }
-        ],
-        "colonnes": 1
-       },
-       "s": {
-        "decalX": "",
-        "decalY": 23
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "d"
-      }
-     ],
-     "s": {},
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "s5lrlfqls",
-     "type": "encadre",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "btdr9uqls",
-       "k": "titre",
-       "c": {
-        "texte": "Mon travail sur le projet",
-        "niveau": "h2",
-        "taille": "texte",
-        "lettres": false
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "bf7mbrqls",
-       "k": "surtitre",
-       "c": {
-        "texte": "PRODUCTEUR - DIRECTEUR DE PRODUCTION - DISTRIBUTION"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "btp0aqqls",
-       "k": "texte",
-       "c": {
-        "html": "<p></p><ul><li>Coordination des équipes et différents départements</li><li>Elaboration du budget global et détaillé</li><li>Planning général et détaillé</li><li>Recherche de lieux et négociation des prix</li><li>Recrutements</li><li>Supervision production et post-production</li><li>Gestion des autorisations de tournage, locations matériel, transports, chartes VHSS</li><li>Recherche de festivals et diffuseurs</li></ul><p></p>"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "encadre": true,
-      "pb": 0,
-      "pt": 0
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "solqgmnim",
-     "type": "galerie",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "buxe5ynim",
-       "k": "galerie",
-       "c": {
-        "disposition": "mosaique",
-        "rangees": "auto",
-        "colonnes": 3,
-        "colonnesM": "",
-        "espacement": 12,
-        "ratio": "4/3",
-        "hauteurRang": 300,
-        "hauteurBande": 440,
-        "defilementAuto": false,
-        "survol": "",
-        "images": [
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-47-slpx0.webp",
-          "nr": 2.1136,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-47-slpx0.webp"
-         },
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-46-sloq7.webp",
-          "nr": 2.1164,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-46-sloq7.webp"
-         },
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-slmf9.webp",
-          "nr": 2.2957,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-slmf9.webp"
-         },
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-49-slsjt.webp",
-          "nr": 2.122,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-49-slsjt.webp"
-         },
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-3-sll4b.webp",
-          "nr": 2.3632,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-3-sll4b.webp"
-         }
-        ]
-       },
-       "s": {
-        "mt": 0
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "pt": 27
-     },
      "a": {
       "type": "",
       "duree": 0.9,
