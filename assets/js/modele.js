@@ -160,7 +160,7 @@
     boutons: { nom: 'Boutons', g: 'Actions', c: () => ({ boutons: [{ texte: 'Me contacter', type: 'page', cible: 'contact', style: 'plein' }] }) },
     document: { nom: 'Lien vers un document (CV…)', g: 'Actions', c: () => ({ texte: 'Télécharger mon CV', src: '', style: 'contour' }) },
     fichiers: { nom: 'Liste de téléchargements', g: 'Actions', c: () => ({ fichiers: [] }) },
-    reseaux: { nom: 'Réseaux sociaux', g: 'Actions', c: () => ({ style: 'icones', taille: 22 }) },
+    reseaux: { nom: 'Réseaux sociaux', g: 'Actions', c: () => ({ style: 'icones', taille: 22, source: 'tous', choix: [], liens: [] }) },
     coordonnees: { nom: 'Coordonnées', g: 'Actions', c: () => ({ email: '', telephone: '', lieu: '', taille: 22, tailleM: '' }) },
     formulaire: { nom: 'Formulaire de contact', g: 'Actions', c: () => ({ formspree: '', email: '' }) },
     projets: { nom: 'Grille de projets', g: 'Projets', c: () => ({ filtres: true, tousLabel: 'Tous', ordreGenres: [], genre: '', colonnes: 2, colonnesM: '', ratio: '16/9', animation: 'cinema', afficherGenre: true, afficherRoles: true, animEntree: 'fade-up', animDuree: 0.9, animEcart: 0.12, animSurvol: '', survolTexte: 'titre-cta', survolVoile: 45, survolDuree: 0.6 }) },
@@ -171,6 +171,7 @@
   M.BLOC_GROUPES = ['Texte', 'Médias', 'Listes', 'Actions', 'Projets', 'Structure'];
   // Éléments tout prêts (des groupes déjà remplis), à glisser où tu veux
   M.PRESETS = {
+    reseau: { nom: 'Bouton vers UN réseau (ex. Instagram d’une asso)', g: 'Actions', ico: '◎', make: () => M.bloc('reseaux', { source: 'liens', style: 'icones-texte', liens: [{ nom: 'Instagram', url: '' }] }) },
     travail: { nom: 'Mon travail (encadré)', g: 'Texte', ico: '▣', make: () => M.bloc('groupe', { style: 'encadre', blocs: [
       M.bloc('surtitre', { texte: 'Mon rôle' }), M.bloc('titre', { texte: 'Mon travail sur le projet', taille: 'bloc' }),
       M.bloc('texte', { html: '<p>Raconte ici ce que tu as fait sur ce projet : recherche de financement, constitution de l’équipe, repérages, planning, post-production, diffusion…</p>' }),
@@ -280,7 +281,7 @@
     entete: { disposition: 'centre', masquerAuDefilement: true, majuscules: true },
     pied: { afficher: true, texte: 'Tous droits réservés', reseaux: true, reseauxStyle: 'icones' },
     reseaux: [], genres: [],
-    mobile: { colonnes: 'cote', echelle: 90, disposition: 'ordi' }
+    mobile: { mode: 'identique', colonnes: 'cote', echelle: 90, disposition: 'ordi' }, largeurRef: ''
   });
 
   /* ---------- Modèles de pages ---------- */

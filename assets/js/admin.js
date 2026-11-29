@@ -197,7 +197,7 @@
   function frameReady(w) {
     win = w; fdoc = w.document;
     const l = fdoc.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=7';
+    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=8';
     fdoc.head.appendChild(l);
     fixImages();
     ov.install();
@@ -208,7 +208,8 @@
   const RT = [['bold', '<b>B</b>', 'Gras'], ['italic', '<i>I</i>', 'Italique'], ['underline', '<u>U</u>', 'Souligné'], ['strikeThrough', '<s>S</s>', 'Barré'],
     ['h2', 'T1', 'Titre'], ['h3', 'T2', 'Sous-titre'], ['p', '¶', 'Paragraphe'], ['insertUnorderedList', '• Liste', 'Liste à puces'], ['insertOrderedList', '1. Liste', 'Liste numérotée'],
     ['link', '🔗 Lien', 'Lien vers un site ou une page'], ['doc', '📎 Document', 'Lien vers un document (CV, PDF…)'], ['unlink', '⛓︎', 'Retirer le lien'], ['removeFormat', '⌫', 'Effacer la mise en forme']];
-  const MOB = () => st.device === 'mobile';
+  const IDENT = () => !ED.data || !ED.data.site || ((ED.data.site.mobile || {}).mode || 'identique') !== 'adapte';
+  const MOB = () => st.device === 'mobile' && !IDENT();
   const isFree = sec => sec && sec.layout === 'libre' && !(MOB() && sec.c.mobile !== 'compo');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const isNumv = v => v !== undefined && v !== null && v !== '' && !isNaN(+v);
@@ -1491,7 +1492,10 @@
       { t: 'note', l: 'Pour passer une ligne d’une colonne à l’autre : survole-la et glisse-la avec ⠿ dans l’autre liste.' },
       { t: 'note', l: 'Ajoute une ligne directement sur la page avec « + Ajouter une ligne ». Survole une ligne pour la déplacer (⠿), la dupliquer ou la supprimer. Clique sur « + Logo » pour ajouter un logo.' }, { k: 'c.items', l: 'Lignes du parcours', t: 'liste' }, { k: 'c.logos', l: 'Couleur des logos', t: 'seg', options: [['couleur', 'Couleur'], ['nb', 'N&B (couleur au survol)'], ['blanc', 'Blanc'], ['noir', 'Noir']] },
       { k: 'c.tailleLogo', l: 'Taille des logos', t: 'range', min: 24, max: 140, unit: 'px' }],
-    reseaux: [{ k: 'c.style', l: 'Affichage', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Icône + nom'], ['texte', 'Texte']] }, { k: 'c.taille', l: 'Taille des icônes', t: 'range', min: 14, max: 40, unit: 'px' },
+    reseaux: [{ k: 'c.source', l: 'Quels liens ?', t: 'seg', options: [['tous', 'Tous mes réseaux'], ['choix', 'Certains de mes réseaux'], ['liens', 'Un autre lien (ex. une asso)']], rerender: true, after: o => { if (o.c.source === 'liens' && !M.arr(o.c.liens).length) o.c.liens = [{ nom: '', url: '' }]; } },
+      { k: 'c.choix', l: 'Coche ceux à afficher ici', t: 'netpick', if: o => o.c.source === 'choix' },
+      { k: 'c.liens', l: 'Lien(s) à afficher ici', t: 'pairs', a: ['nom', 'Nom affiché (ex. Instagram de l’asso)'], b: ['url', 'Lien https://www.instagram.com/…'], if: o => o.c.source === 'liens', help: 'L’icône (Instagram, YouTube…) se choisit toute seule d’après le lien. Ces liens ne s’affichent qu’ici, pas dans tes réseaux du site.' },
+      { k: 'c.style', l: 'Affichage', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Bouton (icône + nom)'], ['texte', 'Texte']] }, { k: 'c.taille', l: 'Taille des icônes', t: 'range', min: 14, max: 40, unit: 'px' },
       { t: 'action', l: 'Modifier la liste de mes réseaux', act: 'site-reseaux' }],
     coordonnees: [{ k: 'c.email', l: 'E-mail', t: 'text' }, { k: 'c.telephone', l: 'Téléphone', t: 'text' }, { k: 'c.lieu', l: 'Ville / zone', t: 'text' },
       { k: 'c.taille', m: 'c.tailleM', l: 'Taille de l’e-mail et du téléphone', t: 'range', min: 12, max: 48, unit: 'px' },
@@ -1752,6 +1756,14 @@
         return wrap(h('div', { class: 'mini-list' }, order.length ? order.map((x, i) => h('div', { class: 'ml-row' }, h('span', {}, x), h('span', {}, h('button', { class: 'sm', onclick: () => mv(i, -1) }, '↑'), h('button', { class: 'sm', onclick: () => mv(i, 1) }, '↓')))) : h('p', { class: 'help' }, 'Indique un genre sur tes projets (bouton ci-dessous).')));
       }
       case 'pairs': return wrap(pairsEditor(obj, def, set));
+      case 'netpick': {
+        const nets = M.arr(ED.data.site.reseaux).filter(r => r && r.url);
+        if (!nets.length) return wrap(h('p', { class: 'help' }, 'Ajoute d’abord tes réseaux : ⚙ Réglages → Réseaux sociaux.'));
+        const cur = new Set(M.arr(get()));
+        return wrap(h('div', { class: 'netpick' }, nets.map(r => h('label', { class: 'chk' },
+          h('input', { type: 'checkbox', checked: cur.has(r.url), onchange: e => { e.target.checked ? cur.add(r.url) : cur.delete(r.url); set(nets.map(n => n.url).filter(u => cur.has(u))); } }),
+          h('span', {}, (r.nom || r.url) + ' ')))));
+      }
       case 'buttons': return wrap(buttonsEditor(M.arr(get()), list => set(list)));
       case 'files': return wrap(filesEditor(obj, def, set));
       case 'gallery': return wrap(galleryEditor(obj, def, ctx));
@@ -2205,10 +2217,13 @@
         { t: 'pages', l: 'Ajouter, renommer ou retirer des pages du menu' }],
       pied: [{ k: 'pied.afficher', l: 'Afficher le pied de page', t: 'check' }, { k: 'pied.texte', l: 'Texte après « © année + ton nom »', t: 'text', help: 'Exemple : © 2026 Yoann SIMONNEAU · Tous droits réservés' },
         { k: 'pied.reseaux', l: 'Afficher mes réseaux sociaux', t: 'check' }, { k: 'pied.reseauxStyle', l: 'Réseaux en bas de page', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Icône + nom'], ['texte', 'Texte']] }],
-      mobile: [{ t: 'note', l: 'Réglages de base de la version téléphone. Pour changer un élément précis seulement sur téléphone : bouton 📱 Mobile en haut, puis règle l’élément.' },
+      mobile: [
+        { k: 'mobile.mode', l: 'Sur téléphone, ton site est…', t: 'seg', options: [['identique', 'La copie exacte de l’ordinateur'], ['adapte', 'Adapté au téléphone']], rerender: true, after: () => { setDevice(st.device); }, help: '« Copie exacte » : même disposition, mêmes formats, trait pour trait, en plus petit (on peut zoomer avec les doigts).' },
+        { k: 'largeurRef', l: 'Largeur de référence', t: 'seg', options: [['1280', '1280'], ['1440', '1440'], ['1536', '1536'], ['1680', '1680'], ['1920', '1920']], if: () => IDENT(), help: 'La page est dessinée à cette largeur, puis agrandie ou réduite pour remplir chaque écran (ordinateur comme téléphone). Prends la largeur de ton écran : ton site y sera exactement comme dans ton navigateur.' },
+        { t: 'note', l: 'Réglages de la version « Adaptée au téléphone ». Pour changer un élément précis seulement sur téléphone : bouton 📱 Mobile en haut, puis règle l’élément.', if: () => !IDENT() },
         { k: 'mobile.disposition', l: 'Disposition sur téléphone', t: 'seg', options: [['ordi', 'Comme l’ordinateur'], ['simple', 'Simplifiée']], help: '« Comme l’ordinateur » : mêmes colonnes et mêmes rangées de photos (3 au maximum par ligne). « Simplifiée » : 1 ou 2 colonnes, photos plus grandes. Chaque élément garde ses réglages 📱 si tu en as fait.' },
-        { k: 'mobile.colonnes', l: 'Les sections en deux colonnes, sur téléphone', t: 'seg', options: [['cote', 'Côte à côte (comme l’ordinateur)'], ['empile', 'Empilées']] },
-        { k: 'mobile.echelle', l: 'Taille des textes sur téléphone', t: 'range', min: 70, max: 115, unit: '%', auto: 90, help: 'Plus petit = plus de contenu visible d’un coup, comme sur ordinateur.' }],
+        { k: 'mobile.colonnes', l: 'Les sections en deux colonnes, sur téléphone', t: 'seg', options: [['cote', 'Côte à côte (comme l’ordinateur)'], ['empile', 'Empilées']], if: () => !IDENT() },
+        { k: 'mobile.echelle', l: 'Taille des textes sur téléphone', t: 'range', min: 70, max: 115, unit: '%', auto: 90, if: () => !IDENT(), help: 'Plus petit = plus de contenu visible d’un coup, comme sur ordinateur.' }],
       reseaux: [{ t: 'note', l: 'Les icônes (Instagram, YouTube, Vimeo, LinkedIn, TikTok, Facebook, X, Spotify, Behance, IMDb, SoundCloud…) se choisissent toutes seules d’après le lien.' },
         { k: 'reseaux', l: 'Réseaux sociaux', t: 'pairs', a: ['nom', 'Nom (Instagram…)'], b: ['url', 'Lien https://…'] }]
     };
@@ -2253,7 +2268,8 @@
         <li><b>Galeries</b> (comme sur Portfoliobox) : ✎ de la galerie → choisis un <b>modèle</b> (Automatique, 2 par rangée, Deux-Un, Trois-Un, Carrés, Puzzle…) et le <b>format des photos</b> (format d’origine, 16:9, 4:3, 1:1…). Chaque rangée prend toute la largeur. Photo par photo : survole-la → <b>↵ Rangée</b> (commencer une rangée avec elle), <b>⤴ Rangée</b> (la remonter), <b>⠿</b> (la déplacer), « Format de cette photo » et <b>✋ Cadrer</b>.</li>
         <li><b>Petits éléments</b> (pastille, logo, ligne) : <b>clique dessus</b> pour garder sa barre d’outils, puis va tranquillement sur ⠿ ↑ ↓ ⧉ 🗑 (ou touche <b>Suppr</b>).</li>
         <li><b>Gauche / droite</b> : réglages d’une section (✎ Section) → <b>Colonnes de la section : Deux colonnes</b>, puis glisse chaque élément à gauche ou à droite. <b>⇔</b> dans la barre d’un élément : il prend les deux colonnes (toute la largeur). Parcours : ✎ de la liste → <b>⇆ Projets à gauche | Formations à droite</b> ; une ligne se glisse d’une colonne à l’autre avec ⠿.</li>
-        <li><b>Téléphone</b> : ⚙ Réglages → 📱 Téléphone → « Disposition sur téléphone » : <b>Comme l’ordinateur</b> (mêmes colonnes, 3 au maximum) ou Simplifiée. Tes réglages 📱 élément par élément restent prioritaires.</li>
+        <li><b>Téléphone</b> : ton site y est la <b>copie exacte de l’ordinateur</b>, en plus petit (on zoome avec les doigts). ⚙ Réglages → 📱 Téléphone : « Largeur de référence » (celle de ton écran) ou « Adapté au téléphone ».</li>
+        <li><b>Réseaux sociaux</b> : ✎ sur un élément Réseaux → « Quels liens ? » : tous tes réseaux, seulement certains (ex. ton Instagram), ou un autre lien (ex. l’Instagram d’une asso), en icône ou en bouton.</li>
         <li><b>Largeur du site</b> : ⚙ Réglages → Général → « Largeur du site » (Toute la page, Large, Centré) et les marges sur les côtés.</li>
         <li><b>Ajouter un élément</b> : bouton <b>＋ Ajouter</b> en haut à gauche, puis glisse l’élément dans la page (ou clique dessus). Ou le rond jaune <b>+</b> sous un élément.</li>
         <li><b>Barre jaune</b> d’un élément : <b>✎</b> ses réglages (Contenu, Style, Texte, Animation) · <b>↑ ↓</b> · <b>⧉</b> dupliquer · <b>🗑</b> supprimer.</li>
@@ -2407,13 +2423,18 @@
   }
   function setDevice(d) {
     st.device = d;
-    $('#frameWrap').className = 'frame-wrap ' + d;
+    const fw = $('#frameWrap'), ident = d === 'mobile' && IDENT();
+    fw.className = 'frame-wrap ' + d + (ident ? ' ident' : '');
+    // Copie exacte : l'aperçu téléphone montre la page de l'ordinateur, réduite (comme sur un vrai téléphone)
+    const ref = Math.max(1000, Math.min(2560, +ED.data.site.largeurRef || 1440));
+    fw.style.setProperty('--refw', ref + 'px'); fw.style.setProperty('--fscale', (374 / ref).toFixed(4));
     document.body.classList.toggle('dev-mobile', d === 'mobile');
     $$('.dev button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
     if (win && win.SITE && win.SITE.fit) win.SITE.fit();
     setTimeout(() => { if (win && win.SITE && win.SITE.fit) win.SITE.fit(); ov.draw(); }, 400);
     if (st.sel) buildPanel();
-    if (d === 'mobile' && !ED.ls.get('portfolio-astuce-mobile')) { ED.ls.set('portfolio-astuce-mobile', '1'); ED.toast('📱 Version téléphone : les tailles, espacements et positions que tu changes maintenant ne s’appliquent qu’au téléphone.', 'ok', 7000); }
+    if (ident) ED.toast('📱 Sur téléphone, ton site est la copie exacte de l’ordinateur, en plus petit. Cet aperçu est en lecture seule : modifie en mode 🖥 Ordinateur.', 'ok', 6000);
+    else if (d === 'mobile' && !ED.ls.get('portfolio-astuce-mobile')) { ED.ls.set('portfolio-astuce-mobile', '1'); ED.toast('📱 Version téléphone : les tailles, espacements et positions que tu changes maintenant ne s’appliquent qu’au téléphone.', 'ok', 7000); }
     setTimeout(() => ov.draw(), 350);
   }
   function preview() {
@@ -2422,6 +2443,13 @@
     ED.ls.set(ED.KEYS.PREVIEW_FLAG, '1');
     const url = M.pageUrl(page());
     window.open(url + (url.includes('?') ? '&' : '?') + 'apercu=1', 'apercu-portfolio');
+  }
+  // Largeur de référence : par défaut celle de l'écran de Yoann (son site y est exactement comme dans son navigateur)
+  function autoRef() {
+    const s = ED.data && ED.data.site; if (!s || s.largeurRef) return;
+    const w = screen.width || 1440, opts = [1280, 1440, 1536, 1680, 1920];
+    s.largeurRef = String(opts.reduce((a, b) => Math.abs(b - w) < Math.abs(a - w) ? b : a));
+    changed({ render: false });
   }
   function startEditor(content) {
     setData(content);
@@ -2487,6 +2515,7 @@
     if (ED.gh) setTimeout(syncRepo, 1500);
     if (pendingModal) setTimeout(pendingModal, 300);
     else if (!ED.ls.get('portfolio-ed-aide-v6')) { ED.ls.set('portfolio-ed-aide-v6', '1'); ED.ls.set('portfolio-ed-aide-v5', '1'); setTimeout(help, 600); }
+    setTimeout(() => { if (!st.draftPending) autoRef(); }, 1200);
   }
   ED.startEditor = startEditor;
 

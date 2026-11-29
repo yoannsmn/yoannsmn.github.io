@@ -310,3 +310,12 @@ body.dev-mobile .dev button.on { background: #5fd39a; color: #062616; }
 /* v6 : vidéos dans la bibliothèque */
 .doc-row.vid-row .lib-vid { flex: none; }
 .lib-vid { width: 96px; height: 54px; object-fit: cover; background: #000; border-radius: 6px; display: block; }
+
+/* v8 : aperçu téléphone « copie exacte » : la page de l'ordinateur réduite, en lecture seule */
+.frame-wrap.mobile.ident { position: relative; }
+#frameWrap.mobile.ident #frame { width: var(--refw, 1440px); height: calc(100% / var(--fscale, .26)); transform: scale(var(--fscale, .26)); transform-origin: 0 0; pointer-events: none; }
+.frame-wrap.mobile.ident::after { content: 'Copie exacte de l’ordinateur · lecture seule'; position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; font: 600 11px/1 system-ui, sans-serif; color: #062616; background: #5fd39a; padding: 6px 10px; border-radius: 99px; pointer-events: none; }
+/* v8 : choisir certains réseaux pour un élément */
+.netpick { display: flex; flex-direction: column; gap: 7px; }
+.netpick .chk { display: flex; align-items: center; gap: 9px; font-size: 13px; cursor: pointer; }
+.netpick .chk input { width: 16px; height: 16px; accent-color: #8a9bff; }

@@ -17,10 +17,18 @@
   /* ---------- Ordinateur ou téléphone : choisi selon l'appareil, pas la largeur de la fenêtre ----------
      Quand la fenêtre rétrécit, la mise en page ne se réorganise pas : elle se réduit proportionnellement. */
   const PHONE_W = 390, DESK_W = 1200;
-  let MODE = null, lastW = 0;
+  let MODE = null, lastW = 0, OPT = null;
+  /* « Copie exacte » (réglage par défaut) : sur téléphone, la page est EXACTEMENT celle de l'ordinateur, en plus petit.
+     Toute la page est dessinée à la largeur de référence (celle de l'écran de Yoann) puis réduite ou agrandie pour remplir l'écran. */
+  const optFrom = d => {
+    const s = (d && d.site) || {}, mob = s.mobile || {};
+    return { ident: (mob.mode || 'identique') !== 'adapte', ref: Math.max(1000, Math.min(2560, +s.largeurRef || 1440)) };
+  };
+  const opt = () => (EDIT ? optFrom(ED_PARENT.data) : OPT || (OPT = optFrom(window.CONTENU)));
   function viewMode() {
     const v = params.get('vue');
     if (v === 'mobile' || v === 'ordi') return v === 'mobile' ? 'm' : 'd';
+    if (opt().ident) return 'd';
     if (EDIT) return ED_PARENT.device ? (ED_PARENT.device === 'mobile' ? 'm' : 'd') : (innerWidth <= 600 ? 'm' : 'd');
     if (MODE) return MODE; // l'appareil ne change pas : on décide une fois pour toutes
     const coarse = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0, small = Math.min(screen.width || innerWidth, screen.height || innerHeight) <= 600;
@@ -31,15 +39,21 @@
     root.classList.toggle('vm', mode === 'm');
     root.classList.toggle('vd', mode !== 'm');
     let z = 1;
+    const o = opt(), ident = o.ident && !params.get('vue');
     if (!EDIT && 'zoom' in root.style) {
-      if (mode === 'm') z = Math.min(1.3, innerWidth / PHONE_W);
+      if (ident) z = innerWidth / o.ref;
+      else if (mode === 'm') z = Math.min(1.3, innerWidth / PHONE_W);
       else if (innerWidth < DESK_W) z = innerWidth / DESK_W;
     }
     if (Math.abs(z - 1) < 0.01) z = 1;
     root.style.zoom = z === 1 ? '' : z.toFixed(4);
+    root.classList.toggle('ident', ident);
     root.style.setProperty('--vw1', (innerWidth / z / 100).toFixed(3) + 'px');
+    // Écran en hauteur (téléphone) en « copie exacte » : la hauteur d'écran est celle d'un écran d'ordinateur,
+    // pour qu'une section « plein écran » garde les mêmes proportions que sur l'ordinateur
+    if (ident && (EDIT ? ED_PARENT.device === 'mobile' : innerHeight > innerWidth)) root.style.setProperty('--vh1', (o.ref * 0.53 / 100).toFixed(3) + 'px');
     // Sur téléphone, le clavier ou la barre d'adresse changent la hauteur : on ne recalcule que si la largeur change (rotation)
-    if (mode !== 'm' || innerWidth !== lastW || !root.style.getPropertyValue('--vh1')) root.style.setProperty('--vh1', (innerHeight / z / 100).toFixed(3) + 'px');
+    else if (mode !== 'm' || innerWidth !== lastW || !root.style.getPropertyValue('--vh1')) root.style.setProperty('--vh1', (innerHeight / z / 100).toFixed(3) + 'px');
     lastW = innerWidth;
   }
   fit();
@@ -210,8 +224,9 @@
      ========================================================================== */
   const BR = {};
   const empty = (msg, act = 'edit-bloc', extra = '') => EDIT ? `<div class="ed-empty small" data-act="${act}"${extra}>${msg}</div>` : '';
-  const socialList = (d, style, size, cls = '') => {
-    const soc = socials(d);
+  const NET_NAMES = { instagram: 'Instagram', youtube: 'YouTube', vimeo: 'Vimeo', linkedin: 'LinkedIn', facebook: 'Facebook', tiktok: 'TikTok', x: 'X', spotify: 'Spotify', behance: 'Behance', imdb: 'IMDb', soundcloud: 'SoundCloud', pinterest: 'Pinterest', threads: 'Threads', bluesky: 'Bluesky', email: 'E-mail' };
+  const socialList = (d, style, size, cls = '', only = null) => {
+    const soc = only || socials(d);
     if (!soc.length) return '';
     style = style || 'icones';
     return `<ul class="soc soc-${esc(style)} ${cls}">${soc.map(r => {
@@ -296,7 +311,15 @@
     return f.length ? `<div class="dls">${f.map(x => `<a class="dl" href="${esc(x.src)}" download target="_blank" rel="noopener"><span class="dl-ext">${esc(M.ext(x.src).toUpperCase().slice(0, 4) || 'FICHIER')}</span><span class="dl-name">${esc(x.nom || x.src.split('/').pop())}</span><span class="dl-ico" aria-hidden="true">↓</span></a>`).join('')}</div>`
       : empty('+ Ajoute des fichiers (réglages de l’élément)');
   };
-  BR.reseaux = (b, p, sec, d) => socialList(d, b.c.style, +b.c.taille || 22) || empty('+ Ajoute tes réseaux : Réglages du site → Réseaux sociaux', 'site-reseaux');
+  // Réseaux : tous ceux du site, seulement certains, ou des liens à part (ex. l'Instagram d'une association)
+  BR.reseaux = (b, p, sec, d) => {
+    const c = b.c, src = c.source || 'tous';
+    let only = null;
+    if (src === 'choix') only = socials(d).filter(r => arr(c.choix).includes(r.url));
+    if (src === 'liens') only = arr(c.liens).filter(r => r && String(r.url || '').trim()).map(r => ({ url: String(r.url).trim(), nom: String(r.nom || '').trim() || NET_NAMES[M.socialKind(r.url, '')] || 'Lien' }));
+    return socialList(d, c.style, +c.taille || 22, '', only) || (src === 'liens' ? empty('+ Colle le lien (ex. la page Instagram) dans les réglages de l’élément')
+      : src === 'choix' ? empty('+ Coche les réseaux à afficher (réglages de l’élément)') : empty('+ Ajoute tes réseaux : Réglages du site → Réseaux sociaux', 'site-reseaux'));
+  };
   BR.coordonnees = b => {
     const c = b.c;
     if (!c.email && !c.telephone && !c.lieu) return empty('+ Ajoute ton e-mail, téléphone, ville (réglages de l’élément)');
@@ -567,6 +590,8 @@
 
   /* ---------- Thème ---------- */
   function applyTheme(d) {
+    const o2 = optFrom(d);
+    if (!OPT || o2.ident !== OPT.ident || o2.ref !== OPT.ref) { OPT = o2; MODE = null; fit(); }
     const t = d.site.theme || {};
     const r = document.documentElement.style;
     r.setProperty('--bg', t.fond || '#000');
