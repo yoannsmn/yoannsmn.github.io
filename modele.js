@@ -520,6 +520,16 @@
     }
     // Une seule fois (v9) : la « copie exacte » sur téléphone était trop petite → version optimisée
     if (!d.site.migV9) { if (d.site.mobile.mode === 'identique') d.site.mobile.mode = 'hybride'; d.site.migV9 = 1; }
+    // Une seule fois (v11) : une galerie, image ou vidéo rétrécie est maintenant centrée toute seule ;
+    // le décalage horizontal fait à la main (✥) pour la centrer la ferait sortir du centre → on l'enlève
+    if (!d.site.migV11) {
+      const walk = list => list.forEach(b => {
+        if (['galerie', 'image', 'video'].includes(b.k) && +b.s.largeur > 0 && +b.s.largeur < 100 && +b.s.decalX && !b.s.align) b.s.decalX = '';
+        if (b.k === 'groupe') walk(M.arr(b.c.blocs));
+      });
+      d.pages.forEach(p => M.arr(p.sections).forEach(x => walk(x.blocs)));
+      d.site.migV11 = 1;
+    }
     return d;
   };
   M.projGenres = p => M.arr(p && p.carte && p.carte.genres).filter(Boolean);

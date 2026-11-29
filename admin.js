@@ -198,7 +198,7 @@
   function frameReady(w) {
     win = w; fdoc = w.document;
     const l = fdoc.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=10';
+    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=11';
     fdoc.head.appendChild(l);
     fixImages();
     ov.install();
@@ -2225,7 +2225,9 @@
       menu: [{ k: 'entete.disposition', l: 'Disposition', t: 'seg', options: [['centre', 'Centré'], ['gauche', 'Nom à gauche, menu à droite']] }, { k: 'entete.majuscules', l: 'Liens du menu en majuscules', t: 'check' }, { k: 'entete.masquerAuDefilement', l: 'Cacher le menu quand on descend', t: 'check' },
         { t: 'pages', l: 'Ajouter, renommer ou retirer des pages du menu' }],
       pied: [{ k: 'pied.afficher', l: 'Afficher le pied de page', t: 'check' }, { k: 'pied.texte', l: 'Texte après « © année + ton nom »', t: 'text', help: 'Exemple : © 2026 Yoann SIMONNEAU · Tous droits réservés' },
-        { k: 'pied.reseaux', l: 'Afficher mes réseaux sociaux', t: 'check' }, { k: 'pied.reseauxStyle', l: 'Réseaux en bas de page', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Icône + nom'], ['texte', 'Texte']] }],
+        { k: 'pied.reseaux', l: 'Afficher mes réseaux sociaux', t: 'check', rerender: true },
+        { k: 'pied.reseauxChoix', l: 'Lesquels ? (rien de coché = tous)', t: 'netpick', if: o => o.pied && o.pied.reseaux !== false, help: 'Par exemple : seulement ton Instagram et ton LinkedIn, sans l’Instagram de l’asso.' },
+        { k: 'pied.reseauxStyle', l: 'Réseaux en bas de page', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Icône + nom'], ['texte', 'Texte']] }],
       mobile: [
         { k: 'mobile.mode', l: 'Sur téléphone, ton site est…', t: 'seg', options: [['hybride', 'Optimisé (conseillé)'], ['adapte', 'Adapté au téléphone'], ['identique', 'Copie exacte (tout petit)']], rerender: true, after: () => { setDevice(st.device, true); }, help: '« Optimisé » : même disposition et mêmes photos que sur l’ordinateur, avec un texte assez gros pour être lu.' },
         { k: 'mobile.accueil', l: 'La page d’accueil sur téléphone', t: 'seg', options: [['adapte', 'Adaptée au téléphone (comme avant)'], ['hybride', 'Optimisée comme les autres']], if: () => MOBSET() === 'hybride', after: () => { setDevice(st.device, true); } },
@@ -2281,7 +2283,7 @@
         <li><b>Petits éléments</b> (pastille, logo, ligne) : <b>clique dessus</b> pour garder sa barre d’outils, puis va tranquillement sur ⠿ ↑ ↓ ⧉ 🗑 (ou touche <b>Suppr</b>).</li>
         <li><b>Gauche / droite</b> : réglages d’une section (✎ Section) → <b>Colonnes de la section : Deux colonnes</b>, puis glisse chaque élément à gauche ou à droite. <b>⇔</b> dans la barre d’un élément : il prend les deux colonnes (toute la largeur). Parcours : ✎ de la liste → <b>⇆ Projets à gauche | Formations à droite</b> ; une ligne se glisse d’une colonne à l’autre avec ⠿.</li>
         <li><b>Téléphone</b> : version <b>optimisée</b> par défaut : même disposition et mêmes photos que sur l’ordinateur, texte agrandi pour être lisible ; la page d’accueil garde sa version téléphone. ⚙ Réglages → 📱 Téléphone pour la taille de la mise en page et du texte.</li>
-        <li><b>Réseaux sociaux</b> : ✎ sur un élément Réseaux → « Quels liens ? » : tous tes réseaux, seulement certains (ex. ton Instagram), ou un autre lien (ex. l’Instagram d’une asso), en icône ou en bouton.</li>
+        <li><b>Réseaux sociaux</b> : ✎ sur un élément Réseaux → « Quels liens ? » : tous tes réseaux, seulement certains (ex. ton Instagram), ou un autre lien (ex. l’Instagram d’une asso), en icône ou en bouton. En bas de page : ⚙ Réglages → Pied de page → « Lesquels ? ».</li>
         <li><b>Largeur du site</b> : ⚙ Réglages → Général → « Largeur du site » (Toute la page, Large, Centré) et les marges sur les côtés.</li>
         <li><b>Ajouter un élément</b> : bouton <b>＋ Ajouter</b> en haut à gauche, puis glisse l’élément dans la page (ou clique dessus). Ou le rond jaune <b>+</b> sous un élément.</li>
         <li><b>Barre jaune</b> d’un élément : <b>✎</b> ses réglages (Contenu, Style, Texte, Animation) · <b>↑ ↓</b> · <b>⧉</b> dupliquer · <b>🗑</b> supprimer.</li>

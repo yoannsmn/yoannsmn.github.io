@@ -1,4 +1,4 @@
-# Portfolio de Yoann SIMONNEAU (version 10 : téléphone optimisé, disposition de l’ordinateur et texte lisible ; galeries comme sur Portfoliobox, site pleine largeur, petits éléments faciles à modifier)
+# Portfolio de Yoann SIMONNEAU (version 11 : téléphone optimisé, disposition de l’ordinateur et texte lisible ; galeries comme sur Portfoliobox, site pleine largeur, petits éléments faciles à modifier)
 
 Ton site se modifie **directement sur la page**, depuis `https://tonpseudo.github.io/admin.html`, sur ordinateur comme sur téléphone.
 
@@ -24,10 +24,12 @@ Chaque élément a sa propre barre jaune et ses propres réglages : **Contenu, S
 | Plusieurs pastilles sur une ligne | Petit **+** à droite des pastilles. Survole une pastille : ⠿ ↑ ↓ ⧉ 🗑. |
 | Lignes de parcours, infos, crédits | **+ Ajouter une ligne** sous la liste, sur la page. Survole une ligne pour la déplacer ou la supprimer. |
 | Parcours projets / formations | ✎ sur la liste du parcours → **⇆ Projets à gauche \| Formations à droite**. Glisse une ligne (⠿) d’une colonne à l’autre. Nouvelle section : **+ Section → Parcours : projets \| formations**. |
+| Mise à jour : dossiers | Toujours depuis l’**ordinateur**, en glissant tout le contenu du dossier (avec le dossier **assets**). Vérifie ensuite que `assets/js/site.js` porte bien le nom de ta mise à jour. |
 | Galeries centrées | Toujours centrées : grille (la dernière rangée incomplète aussi), puzzle et cascade avec peu de photos, duo, bande, galerie réduite avec ↔. |
 | Image + texte (À propos) | Centrés l’un par rapport à l’autre en hauteur. ✎ Section → « L’image et le texte (en hauteur) » pour « En haut » ou « En bas ». |
 | Couverture de l’accueil sur téléphone | Prend la moitié de l’écran au maximum. Pour la changer : mode 📱, ✎ sur la couverture → Hauteur. |
 | Un élément sur les deux colonnes | Survole-le → **⇔** dans sa barre jaune (encore ⇔ pour le remettre dans sa colonne). |
+| Réseaux en bas de page | **⚙ Réglages → Pied de page → Lesquels ?** : coche ceux à afficher (rien de coché = tous). |
 | Un seul réseau / le réseau d’une asso | ✎ sur l’élément Réseaux sociaux → **Quels liens ?** : Tous mes réseaux, **Certains de mes réseaux** (coche ton Instagram) ou **Un autre lien** (colle l’Instagram de l’asso). Affichage « Bouton » possible. Tout prêt : **+ Ajouter → Bouton vers UN réseau**. |
 | Site sur téléphone | Par défaut **Optimisé** : même disposition et mêmes photos que sur l’ordinateur, avec un texte assez gros pour être lu ; la page d’accueil garde sa version téléphone. **⚙ Réglages → 📱 Téléphone** : taille de la mise en page, taille minimale du texte, ou « Adapté au téléphone » / « Copie exacte ». |
 | Taille de l’e-mail et du téléphone (contact) | ✎ sur les coordonnées → **Taille de l’e-mail et du téléphone**. |

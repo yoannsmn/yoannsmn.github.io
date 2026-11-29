@@ -153,7 +153,7 @@
     if (+s.hauteurMin) { st.push(`--hmin:calc(${+s.hauteurMin} * var(--vh1, 1vh))`); cls.push('has-hmin'); }
     if (+s.hauteurMinM) { st.push(`--hminm:calc(${+s.hauteurMinM} * var(--vh1, 1vh))`); cls.push('has-hminm'); }
     if (+s.hauteurMin || +s.hauteurMinM) cls.push('v-' + (s.alignV || 'centre'));
-    if (+s.largeurPx) st.push(`--maxw:${+s.largeurPx}px`);
+    if (+s.largeurPx) { st.push(`--maxw:${+s.largeurPx}px`); cls.push('has-maxpx'); }
     if (num(s.paddingBox)) st.push(`--boxp:${+s.paddingBox}px`);
     if (num(s.paddingBoxM)) st.push(`--boxpm:${+s.paddingBoxM}px`);
     if (s.fond) st.push(`background-color:${s.fond}`);
@@ -585,7 +585,7 @@
     const s = d.site, f = s.pied || {};
     if (f.afficher === false) return EDIT ? '<footer class="ftr ftr-off" data-zone="pied">Pied de page masqué (Réglages du site)</footer>' : '';
     return `<footer class="ftr"${EDIT ? ' data-zone="pied"' : ''}>
-      ${f.reseaux !== false ? socialList(d, f.reseauxStyle || 'icones', 18, 'ftr-soc') : ''}
+      ${f.reseaux !== false ? socialList(d, f.reseauxStyle || 'icones', 18, 'ftr-soc', arr(f.reseauxChoix).length ? socials(d).filter(r => arr(f.reseauxChoix).includes(r.url)) : null) : ''}
       <div class="ftr-copy">© ${new Date().getFullYear()} ${esc(s.nom)}${f.texte ? ' · ' + esc(f.texte) : ''}</div>
     </footer>`;
   }
@@ -765,7 +765,32 @@
     });
   }
   // Mosaïque dans l'ordre des lignes (gauche → droite) et rangées qui remplissent toute la largeur
+  // Image + texte : quand le texte est bien plus long que l'image (souvent sur téléphone, texte agrandi),
+  // l'image reste en vue pendant la lecture au lieu de flotter seule au milieu
+  // Optimisé (téléphone) : deux colonnes dont le contenu agrandi dépasse de l'écran → l'une sous l'autre
+  function hybStack() {
+    $$('.hyb-stack').forEach(x => x.classList.remove('hyb-stack'));
+    if (!document.documentElement.classList.contains('hyb')) return;
+    const W = innerWidth;
+    $$('.deux-row, .grp-ligne').forEach(r => {
+      const over = [...r.children].some(c => c.scrollWidth > c.clientWidth + 4) ||
+        [...r.querySelectorAll('*')].some(e => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.right > W + 2 || b.left < -2); });
+      if (over) r.classList.add('hyb-stack');
+    });
+  }
+  function colsFit() {
+    hybStack();
+    const hdr = document.querySelector('.hdr');
+    document.documentElement.style.setProperty('--hdr-h', (hdr ? hdr.offsetHeight : 0) + 'px');
+    $$('.cols').forEach(c => {
+      const img = $(':scope > .cols-img', c), txt = [...c.children].find(x => x !== img);
+      if (!img || !txt) return;
+      c.classList.remove('cols-long');
+      c.classList.toggle('cols-long', txt.offsetHeight > img.offsetHeight * 1.3);
+    });
+  }
   function galleries() {
+    colsFit();
     $$('.gal-mosaique:not(.ordre-col)').forEach(g => {
       const gap = parseFloat(getComputedStyle(g).columnGap) || 0;
       const fit = f => { f.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((f.getBoundingClientRect().height + gap) / 2)); };

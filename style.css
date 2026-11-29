@@ -691,3 +691,18 @@ html.vm .gal-duo > .gi:last-child:nth-child(odd) { width: 100%; }
 .bl-image:not(.al-left):not(.al-right) .img-box { margin-left: auto; margin-right: auto; }
 /* v10 : sur téléphone, la couverture prend environ la moitié de l'écran (on voit ce qu'il y a dessous) */
 html.vm .cov { height: calc(var(--cov-hm, min(var(--cov-h, 70), 50)) * var(--vh1, 1svh)); }
+
+/* v11 : téléphone « optimisé » : les réglages en pixels (décalages ✥, largeurs maximales) gardent les mêmes proportions que sur l'ordinateur */
+html.hyb .bl.has-dec, html.hyb .sec.has-dec > .sec-in { translate: calc(var(--dx, 0px) * var(--hs, 1)) calc(var(--dy, 0px) * var(--hs, 1)); }
+/* deux colonnes trop serrées une fois le texte agrandi : on les met l'une sous l'autre (sans le décalage horizontal ✥) */
+html.hyb .deux-row.hyb-stack { grid-template-columns: minmax(0, 1fr) !important; row-gap: 28px; }
+html.hyb .grp-ligne.hyb-stack { flex-direction: column; }
+html.hyb .grp-ligne.hyb-stack > .bl-w { flex-basis: auto; width: 100%; }
+html.hyb .hyb-stack .bl.has-dec { translate: 0 0; }
+/* v11 : téléphone « optimisé » : le texte agrandi prend toute la largeur de sa colonne (pas de vide à droite),
+   et l'image d'une section « image + texte » n'est pas plus étroite que 40 % */
+html.hyb :is(.bl-texte, .bl-titre, .bl-soustitre, .bl-surtitre, .bl-tags, .bl-pastille).bl-w { width: 100%; }
+html.hyb .cols { grid-template-columns: max(var(--prop, 45%), 40%) minmax(0, 1fr); }
+html.hyb .cols.img-droite { grid-template-columns: minmax(0, 1fr) max(var(--prop, 45%), 40%); }
+.cols.cols-long { align-items: start; }
+.cols.cols-long > .cols-img { position: sticky; top: calc(var(--hdr-h, 0px) + 16px); }
