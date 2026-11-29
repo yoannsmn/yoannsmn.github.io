@@ -281,7 +281,7 @@
     entete: { disposition: 'centre', masquerAuDefilement: true, majuscules: true },
     pied: { afficher: true, texte: 'Tous droits réservés', reseaux: true, reseauxStyle: 'icones' },
     reseaux: [], genres: [],
-    mobile: { mode: 'identique', colonnes: 'cote', echelle: 90, disposition: 'ordi' }, largeurRef: ''
+    mobile: { mode: 'hybride', accueil: 'adapte', largeur: 800, texteMin: 13, colonnes: 'cote', echelle: 90, disposition: 'ordi' }, largeurRef: ''
   });
 
   /* ---------- Modèles de pages ---------- */
@@ -518,6 +518,8 @@
       }));
       d.site.migV7 = 1;
     }
+    // Une seule fois (v9) : la « copie exacte » sur téléphone était trop petite → version optimisée
+    if (!d.site.migV9) { if (d.site.mobile.mode === 'identique') d.site.mobile.mode = 'hybride'; d.site.migV9 = 1; }
     return d;
   };
   M.projGenres = p => M.arr(p && p.carte && p.carte.genres).filter(Boolean);

@@ -668,3 +668,12 @@ html.vm:not(.mo-simple) .m-cote .timeline.has-logos .tl { grid-template-columns:
 html.vm:not(.mo-simple) .m-cote .timeline.has-logos .tl-when { grid-column: 1 / -1; }
 html.vm:not(.mo-simple) .chips li { font-size: 11px; padding: 4px 10px; }
 html.vm:not(.mo-simple) .chips { gap: 6px; }
+
+/* v9 : téléphone « optimisé » : même disposition que l'ordinateur, tailles de photos à la même échelle */
+html.hyb .gal-puzzle { grid-auto-rows: calc(var(--row, 220px) * var(--hs, 1)); }
+html.hyb .gal-bande .gi { height: calc(var(--band, 440px) * var(--hs, 1)); }
+/* Optimisé : les lignes « Rôle … Nom » passent à la ligne au lieu de dépasser */
+html.hyb .p-details > div, html.hyb .cr { flex-wrap: wrap; column-gap: 12px; row-gap: 2px; }
+html.hyb .p-details dt, html.hyb .cr dt { flex-shrink: 1; min-width: 0; }
+html.hyb .p-details dd, html.hyb .cr dd { flex: 1 1 auto; min-width: 0; }
+html.hyb .cr dd span { white-space: normal; }

@@ -17,18 +17,33 @@
   /* ---------- Ordinateur ou téléphone : choisi selon l'appareil, pas la largeur de la fenêtre ----------
      Quand la fenêtre rétrécit, la mise en page ne se réorganise pas : elle se réduit proportionnellement. */
   const PHONE_W = 390, DESK_W = 1200;
-  let MODE = null, lastW = 0, OPT = null;
+  let MODE = null, lastW = 0, OPT = null, CUR_PAGE = null;
+  const PHONE_VIS = 374; // largeur de l'aperçu téléphone dans l'éditeur
   /* « Copie exacte » (réglage par défaut) : sur téléphone, la page est EXACTEMENT celle de l'ordinateur, en plus petit.
      Toute la page est dessinée à la largeur de référence (celle de l'écran de Yoann) puis réduite ou agrandie pour remplir l'écran. */
-  const optFrom = d => {
+  /* Trois façons d'afficher le site sur téléphone (⚙ Réglages → 📱 Téléphone) :
+     - « hybride » (par défaut) : la disposition de l'ordinateur (photos, colonnes), dessinée sur une largeur moyenne,
+       avec un texte assez gros pour être lu. La page d'accueil peut rester « adaptée au téléphone ».
+     - « adapte » : la version propre au téléphone.
+     - « identique » : la copie exacte de l'ordinateur, en tout petit. */
+  const optFrom = (d, page) => {
     const s = (d && d.site) || {}, mob = s.mobile || {};
-    return { ident: (mob.mode || 'identique') !== 'adapte', ref: Math.max(1000, Math.min(2560, +s.largeurRef || 1440)) };
+    let mode = mob.mode || 'hybride';
+    if (mode === 'hybride' && page && page.accueil && (mob.accueil || 'adapte') === 'adapte') mode = 'adapte';
+    return { mode, ident: mode === 'identique', hyb: mode === 'hybride', ref: Math.max(1000, Math.min(2560, +s.largeurRef || 1440)),
+      V: Math.max(560, Math.min(1200, +mob.largeur || 800)), tmin: Math.max(10, Math.min(20, +mob.texteMin || 13)) };
   };
-  const opt = () => (EDIT ? optFrom(ED_PARENT.data) : OPT || (OPT = optFrom(window.CONTENU)));
+  const opt = () => (EDIT ? optFrom(ED_PARENT.data, CUR_PAGE) : OPT || (OPT = optFrom(window.CONTENU, null)));
+  const isPhone = () => {
+    if (EDIT) return ED_PARENT.device === 'mobile';
+    const coarse = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0, small = Math.min(screen.width || innerWidth, screen.height || innerHeight) <= 600;
+    return coarse && small;
+  };
   function viewMode() {
     const v = params.get('vue');
     if (v === 'mobile' || v === 'ordi') return v === 'mobile' ? 'm' : 'd';
     if (opt().ident) return 'd';
+    if (opt().hyb && isPhone()) return 'd';
     if (EDIT) return ED_PARENT.device ? (ED_PARENT.device === 'mobile' ? 'm' : 'd') : (innerWidth <= 600 ? 'm' : 'd');
     if (MODE) return MODE; // l'appareil ne change pas : on décide une fois pour toutes
     const coarse = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0, small = Math.min(screen.width || innerWidth, screen.height || innerHeight) <= 600;
@@ -39,22 +54,41 @@
     root.classList.toggle('vm', mode === 'm');
     root.classList.toggle('vd', mode !== 'm');
     let z = 1;
-    const o = opt(), ident = o.ident && !params.get('vue');
+    const o = opt(), ident = o.ident && !params.get('vue'), hyb = o.hyb && !params.get('vue') && isPhone();
     if (!EDIT && 'zoom' in root.style) {
       if (ident) z = innerWidth / o.ref;
+      else if (hyb) z = innerWidth / o.V;
       else if (mode === 'm') z = Math.min(1.3, innerWidth / PHONE_W);
       else if (innerWidth < DESK_W) z = innerWidth / DESK_W;
     }
     if (Math.abs(z - 1) < 0.01) z = 1;
     root.style.zoom = z === 1 ? '' : z.toFixed(4);
     root.classList.toggle('ident', ident);
+    root.classList.toggle('hyb', hyb);
+    // Optimisé : tailles en pixels (rangées de photos…) ramenées à l'échelle de l'ordinateur, pour garder la même disposition
+    root.style.setProperty('--hs', hyb ? (o.V / o.ref).toFixed(4) : '1');
     root.style.setProperty('--vw1', (innerWidth / z / 100).toFixed(3) + 'px');
     // Écran en hauteur (téléphone) en « copie exacte » : la hauteur d'écran est celle d'un écran d'ordinateur,
     // pour qu'une section « plein écran » garde les mêmes proportions que sur l'ordinateur
     if (ident && (EDIT ? ED_PARENT.device === 'mobile' : innerHeight > innerWidth)) root.style.setProperty('--vh1', (o.ref * 0.53 / 100).toFixed(3) + 'px');
+    else if (hyb) root.style.setProperty('--vh1', (o.V * 0.56 / 100).toFixed(3) + 'px');
     // Sur téléphone, le clavier ou la barre d'adresse changent la hauteur : on ne recalcule que si la largeur change (rotation)
     else if (mode !== 'm' || innerWidth !== lastW || !root.style.getPropertyValue('--vh1')) root.style.setProperty('--vh1', (innerHeight / z / 100).toFixed(3) + 'px');
     lastW = innerWidth;
+    textFloor();
+  }
+  /* Optimisé : aucun texte plus petit que la taille minimale choisie, une fois la page réduite à l'écran du téléphone */
+  function textFloor() {
+    document.querySelectorAll('[data-tf]').forEach(e => { e.style.fontSize = e.dataset.tf === '-' ? '' : e.dataset.tf; e.removeAttribute('data-tf'); });
+    const root = document.documentElement;
+    if (!root.classList.contains('hyb') || !document.body) return;
+    const o = opt(), zv = EDIT ? PHONE_VIS / o.V : (parseFloat(root.style.zoom) || 1);
+    // Taille à l'écran visée : le texte courant (16 px sur ordinateur) atteint la taille minimale choisie,
+    // les titres grossissent un peu moins vite pour garder la hiérarchie, les grands titres restent comme sur ordinateur
+    const want = fs => Math.max(fs * zv, o.tmin * Math.pow(Math.max(0.92, fs / 16), 0.6));
+    const els = [...document.body.querySelectorAll('*')].filter(e => !e.closest('#edo, script, style, svg') && (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName) || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())));
+    const todo = els.map(e => { const fs = parseFloat(getComputedStyle(e).fontSize); return [e, fs, fs ? want(fs) / zv : 0]; }).filter(([, fs, t]) => fs && t > fs + 0.2);
+    todo.forEach(([e, , t]) => { e.dataset.tf = e.style.fontSize || '-'; e.style.fontSize = t.toFixed(1) + 'px'; });
   }
   fit();
   let fitTimer;
@@ -590,8 +624,8 @@
 
   /* ---------- Thème ---------- */
   function applyTheme(d) {
-    const o2 = optFrom(d);
-    if (!OPT || o2.ident !== OPT.ident || o2.ref !== OPT.ref) { OPT = o2; MODE = null; fit(); }
+    const o2 = optFrom(d, CUR_PAGE);
+    if (!OPT || ['mode', 'ref', 'V', 'tmin'].some(k => o2[k] !== OPT[k])) { OPT = o2; MODE = null; fit(); }
     const t = d.site.theme || {};
     const r = document.documentElement.style;
     r.setProperty('--bg', t.fond || '#000');
@@ -765,9 +799,10 @@
     const cs = getComputedStyle(g), gap = parseFloat(cs.columnGap) || 0, vm = document.documentElement.classList.contains('vm');
     const base = parseFloat(cs.getPropertyValue('--row')) || 220;
     const simple = document.documentElement.classList.contains('mo-simple'), capN = simple ? 2 : 3;
-    const target = (vm && parseFloat(cs.getPropertyValue('--row-m'))) || (vm ? (simple ? base * 0.55 : Math.max(70, base * W / 1300)) : base);
+    const hs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hs')) || 1;
+    const target = (vm && parseFloat(cs.getPropertyValue('--row-m'))) || (vm ? (simple ? base * 0.55 : Math.max(70, base * W / 1300)) : base * hs);
     const vh1 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh1')) || innerHeight / 100;
-    const hmax = (vm ? +g.dataset.hmaxm : 0) || (+g.dataset.hmax ? +g.dataset.hmax * (vm ? 0.75 : 1) : vh1 * (vm ? 60 : 82));
+    const hmax = (vm ? +g.dataset.hmaxm : 0) || (+g.dataset.hmax ? +g.dataset.hmax * (vm ? 0.75 : hs) : vh1 * (vm ? 60 : 82));
     const ownM = vm && g.dataset.rowsm && g.dataset.rowsm !== 'ordi';
     let mode = ownM ? g.dataset.rowsm : (g.dataset.rows || 'auto');
     const cap = vm && !g.dataset.rowsm; // téléphone, réglage automatique : comme l'ordinateur, 3 photos par rangée au maximum
@@ -931,8 +966,9 @@
   function render(d, pageId) {
     d = M.normalize(d);
     window.__data = d;
-    applyTheme(d);
     const page = findPage(d, pageId);
+    CUR_PAGE = page;
+    applyTheme(d);
     const app = $('#app');
     if (!page) { app.innerHTML = notFound(d); document.title = 'Page introuvable — ' + d.site.nom; }
     else {
@@ -942,7 +978,7 @@
       if (meta && (page.seoDescription || d.site.descriptionGoogle)) meta.setAttribute('content', page.seoDescription || d.site.descriptionGoogle);
     }
     document.documentElement.classList.toggle('is-edit', EDIT);
-    animations(); touchHover(); sliders(); videos(); filters(); forms(); galleries(); globalBehaviours();
+    animations(); touchHover(); sliders(); videos(); filters(); forms(); textFloor(); galleries(); globalBehaviours();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(galleries);
     return page;
   }

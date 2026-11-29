@@ -1,4 +1,4 @@
-# Portfolio de Yoann SIMONNEAU (version 8 : téléphone = copie exacte de l’ordinateur ; galeries comme sur Portfoliobox, site pleine largeur, petits éléments faciles à modifier)
+# Portfolio de Yoann SIMONNEAU (version 9 : téléphone optimisé, disposition de l’ordinateur et texte lisible ; galeries comme sur Portfoliobox, site pleine largeur, petits éléments faciles à modifier)
 
 Ton site se modifie **directement sur la page**, depuis `https://tonpseudo.github.io/admin.html`, sur ordinateur comme sur téléphone.
 
@@ -26,7 +26,7 @@ Chaque élément a sa propre barre jaune et ses propres réglages : **Contenu, S
 | Parcours projets / formations | ✎ sur la liste du parcours → **⇆ Projets à gauche \| Formations à droite**. Glisse une ligne (⠿) d’une colonne à l’autre. Nouvelle section : **+ Section → Parcours : projets \| formations**. |
 | Un élément sur les deux colonnes | Survole-le → **⇔** dans sa barre jaune (encore ⇔ pour le remettre dans sa colonne). |
 | Un seul réseau / le réseau d’une asso | ✎ sur l’élément Réseaux sociaux → **Quels liens ?** : Tous mes réseaux, **Certains de mes réseaux** (coche ton Instagram) ou **Un autre lien** (colle l’Instagram de l’asso). Affichage « Bouton » possible. Tout prêt : **+ Ajouter → Bouton vers UN réseau**. |
-| Site sur téléphone | Par défaut, c’est la **copie exacte de l’ordinateur, en plus petit** (même disposition, mêmes formats ; on zoome avec les doigts). **⚙ Réglages → 📱 Téléphone** : « Largeur de référence » (prends celle de ton écran) ou « Adapté au téléphone » pour une version propre au téléphone. |
+| Site sur téléphone | Par défaut **Optimisé** : même disposition et mêmes photos que sur l’ordinateur, avec un texte assez gros pour être lu ; la page d’accueil garde sa version téléphone. **⚙ Réglages → 📱 Téléphone** : taille de la mise en page, taille minimale du texte, ou « Adapté au téléphone » / « Copie exacte ». |
 | Taille de l’e-mail et du téléphone (contact) | ✎ sur les coordonnées → **Taille de l’e-mail et du téléphone**. |
 | Mettre des éléments à gauche / à droite | **✎ Section → Colonnes de la section : Deux colonnes**, puis glisse chaque élément dans sa colonne (⠿). |
 | Image + texte (ex. À propos) | ✎ Section → « L’image et le texte commencent » : **En haut** (l’image ne bouge plus quand le texte s’allonge), centrés ou en bas. |

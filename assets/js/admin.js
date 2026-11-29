@@ -193,11 +193,12 @@
     const sel = $('#pageSel'); if (sel) sel.value = id;
     $('#frame').src = `index.html?p=${encodeURIComponent(id)}&edit=1`;
     const a = $('#btn-live'); if (a) a.href = M.pageUrl(page());
+    if (st.device === 'mobile') setDevice('mobile', true);
   }
   function frameReady(w) {
     win = w; fdoc = w.document;
     const l = fdoc.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=8';
+    l.rel = 'stylesheet'; l.href = 'assets/css/edit.css?v=9';
     fdoc.head.appendChild(l);
     fixImages();
     ov.install();
@@ -208,7 +209,15 @@
   const RT = [['bold', '<b>B</b>', 'Gras'], ['italic', '<i>I</i>', 'Italique'], ['underline', '<u>U</u>', 'Souligné'], ['strikeThrough', '<s>S</s>', 'Barré'],
     ['h2', 'T1', 'Titre'], ['h3', 'T2', 'Sous-titre'], ['p', '¶', 'Paragraphe'], ['insertUnorderedList', '• Liste', 'Liste à puces'], ['insertOrderedList', '1. Liste', 'Liste numérotée'],
     ['link', '🔗 Lien', 'Lien vers un site ou une page'], ['doc', '📎 Document', 'Lien vers un document (CV, PDF…)'], ['unlink', '⛓︎', 'Retirer le lien'], ['removeFormat', '⌫', 'Effacer la mise en forme']];
-  const IDENT = () => !ED.data || !ED.data.site || ((ED.data.site.mobile || {}).mode || 'identique') !== 'adapte';
+  // Version téléphone de la page affichée : 'hybride' (optimisée), 'adapte' (propre au téléphone) ou 'identique' (copie exacte)
+  const mobMode = (p = page()) => {
+    const mob = (ED.data && ED.data.site && ED.data.site.mobile) || {};
+    let m = mob.mode || 'hybride';
+    if (m === 'hybride' && p && p.accueil && (mob.accueil || 'adapte') === 'adapte') m = 'adapte';
+    return m;
+  };
+  const MOBSET = () => ((ED.data && ED.data.site && ED.data.site.mobile) || {}).mode || 'hybride';
+  const IDENT = () => mobMode() !== 'adapte';
   const MOB = () => st.device === 'mobile' && !IDENT();
   const isFree = sec => sec && sec.layout === 'libre' && !(MOB() && sec.c.mobile !== 'compo');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -2218,12 +2227,15 @@
       pied: [{ k: 'pied.afficher', l: 'Afficher le pied de page', t: 'check' }, { k: 'pied.texte', l: 'Texte après « © année + ton nom »', t: 'text', help: 'Exemple : © 2026 Yoann SIMONNEAU · Tous droits réservés' },
         { k: 'pied.reseaux', l: 'Afficher mes réseaux sociaux', t: 'check' }, { k: 'pied.reseauxStyle', l: 'Réseaux en bas de page', t: 'seg', options: [['icones', 'Icônes'], ['icones-texte', 'Icône + nom'], ['texte', 'Texte']] }],
       mobile: [
-        { k: 'mobile.mode', l: 'Sur téléphone, ton site est…', t: 'seg', options: [['identique', 'La copie exacte de l’ordinateur'], ['adapte', 'Adapté au téléphone']], rerender: true, after: () => { setDevice(st.device); }, help: '« Copie exacte » : même disposition, mêmes formats, trait pour trait, en plus petit (on peut zoomer avec les doigts).' },
-        { k: 'largeurRef', l: 'Largeur de référence', t: 'seg', options: [['1280', '1280'], ['1440', '1440'], ['1536', '1536'], ['1680', '1680'], ['1920', '1920']], if: () => IDENT(), help: 'La page est dessinée à cette largeur, puis agrandie ou réduite pour remplir chaque écran (ordinateur comme téléphone). Prends la largeur de ton écran : ton site y sera exactement comme dans ton navigateur.' },
-        { t: 'note', l: 'Réglages de la version « Adaptée au téléphone ». Pour changer un élément précis seulement sur téléphone : bouton 📱 Mobile en haut, puis règle l’élément.', if: () => !IDENT() },
-        { k: 'mobile.disposition', l: 'Disposition sur téléphone', t: 'seg', options: [['ordi', 'Comme l’ordinateur'], ['simple', 'Simplifiée']], help: '« Comme l’ordinateur » : mêmes colonnes et mêmes rangées de photos (3 au maximum par ligne). « Simplifiée » : 1 ou 2 colonnes, photos plus grandes. Chaque élément garde ses réglages 📱 si tu en as fait.' },
-        { k: 'mobile.colonnes', l: 'Les sections en deux colonnes, sur téléphone', t: 'seg', options: [['cote', 'Côte à côte (comme l’ordinateur)'], ['empile', 'Empilées']], if: () => !IDENT() },
-        { k: 'mobile.echelle', l: 'Taille des textes sur téléphone', t: 'range', min: 70, max: 115, unit: '%', auto: 90, if: () => !IDENT(), help: 'Plus petit = plus de contenu visible d’un coup, comme sur ordinateur.' }],
+        { k: 'mobile.mode', l: 'Sur téléphone, ton site est…', t: 'seg', options: [['hybride', 'Optimisé (conseillé)'], ['adapte', 'Adapté au téléphone'], ['identique', 'Copie exacte (tout petit)']], rerender: true, after: () => { setDevice(st.device, true); }, help: '« Optimisé » : même disposition et mêmes photos que sur l’ordinateur, avec un texte assez gros pour être lu.' },
+        { k: 'mobile.accueil', l: 'La page d’accueil sur téléphone', t: 'seg', options: [['adapte', 'Adaptée au téléphone (comme avant)'], ['hybride', 'Optimisée comme les autres']], if: () => MOBSET() === 'hybride', after: () => { setDevice(st.device, true); } },
+        { k: 'mobile.largeur', l: 'Taille de la mise en page', t: 'seg', options: [['700', 'Grande'], ['800', 'Moyenne'], ['950', 'Petite']], if: () => MOBSET() === 'hybride', after: () => { setDevice(st.device, true); }, help: 'Grande = photos et textes plus gros sur l’écran du téléphone.' },
+        { k: 'mobile.texteMin', l: 'Taille minimale du texte', t: 'seg', options: [['12', 'Petite'], ['13', 'Moyenne'], ['15', 'Grande'], ['17', 'Très grande']], if: () => MOBSET() === 'hybride' },
+        { k: 'largeurRef', l: 'Largeur de référence', t: 'seg', options: [['1280', '1280'], ['1440', '1440'], ['1536', '1536'], ['1680', '1680'], ['1920', '1920']], if: () => MOBSET() === 'identique', help: 'La page est dessinée à cette largeur, puis agrandie ou réduite pour remplir chaque écran (ordinateur comme téléphone).' },
+        { t: 'note', l: 'Réglages de la version « Adaptée au téléphone » (et de la page d’accueil si elle est adaptée). Pour changer un élément précis seulement sur téléphone : bouton 📱 Mobile en haut, puis règle l’élément.', if: () => MOBSET() === 'adapte' || (MOBSET() === 'hybride' && (ED.data.site.mobile.accueil || 'adapte') === 'adapte') },
+        { k: 'mobile.disposition', l: 'Disposition sur téléphone', t: 'seg', options: [['ordi', 'Comme l’ordinateur'], ['simple', 'Simplifiée']], help: '« Comme l’ordinateur » : mêmes colonnes et mêmes rangées de photos (3 au maximum par ligne). « Simplifiée » : 1 ou 2 colonnes, photos plus grandes. Chaque élément garde ses réglages 📱 si tu en as fait.' , if: () => MOBSET() === 'adapte' || (MOBSET() === 'hybride' && (ED.data.site.mobile.accueil || 'adapte') === 'adapte') },
+        { k: 'mobile.colonnes', l: 'Les sections en deux colonnes, sur téléphone', t: 'seg', options: [['cote', 'Côte à côte (comme l’ordinateur)'], ['empile', 'Empilées']], if: () => MOBSET() === 'adapte' },
+        { k: 'mobile.echelle', l: 'Taille des textes (version adaptée)', t: 'range', min: 70, max: 115, unit: '%', auto: 90, if: () => MOBSET() !== 'identique', help: 'Plus petit = plus de contenu visible d’un coup, comme sur ordinateur.' }],
       reseaux: [{ t: 'note', l: 'Les icônes (Instagram, YouTube, Vimeo, LinkedIn, TikTok, Facebook, X, Spotify, Behance, IMDb, SoundCloud…) se choisissent toutes seules d’après le lien.' },
         { k: 'reseaux', l: 'Réseaux sociaux', t: 'pairs', a: ['nom', 'Nom (Instagram…)'], b: ['url', 'Lien https://…'] }]
     };
@@ -2268,7 +2280,7 @@
         <li><b>Galeries</b> (comme sur Portfoliobox) : ✎ de la galerie → choisis un <b>modèle</b> (Automatique, 2 par rangée, Deux-Un, Trois-Un, Carrés, Puzzle…) et le <b>format des photos</b> (format d’origine, 16:9, 4:3, 1:1…). Chaque rangée prend toute la largeur. Photo par photo : survole-la → <b>↵ Rangée</b> (commencer une rangée avec elle), <b>⤴ Rangée</b> (la remonter), <b>⠿</b> (la déplacer), « Format de cette photo » et <b>✋ Cadrer</b>.</li>
         <li><b>Petits éléments</b> (pastille, logo, ligne) : <b>clique dessus</b> pour garder sa barre d’outils, puis va tranquillement sur ⠿ ↑ ↓ ⧉ 🗑 (ou touche <b>Suppr</b>).</li>
         <li><b>Gauche / droite</b> : réglages d’une section (✎ Section) → <b>Colonnes de la section : Deux colonnes</b>, puis glisse chaque élément à gauche ou à droite. <b>⇔</b> dans la barre d’un élément : il prend les deux colonnes (toute la largeur). Parcours : ✎ de la liste → <b>⇆ Projets à gauche | Formations à droite</b> ; une ligne se glisse d’une colonne à l’autre avec ⠿.</li>
-        <li><b>Téléphone</b> : ton site y est la <b>copie exacte de l’ordinateur</b>, en plus petit (on zoome avec les doigts). ⚙ Réglages → 📱 Téléphone : « Largeur de référence » (celle de ton écran) ou « Adapté au téléphone ».</li>
+        <li><b>Téléphone</b> : version <b>optimisée</b> par défaut : même disposition et mêmes photos que sur l’ordinateur, texte agrandi pour être lisible ; la page d’accueil garde sa version téléphone. ⚙ Réglages → 📱 Téléphone pour la taille de la mise en page et du texte.</li>
         <li><b>Réseaux sociaux</b> : ✎ sur un élément Réseaux → « Quels liens ? » : tous tes réseaux, seulement certains (ex. ton Instagram), ou un autre lien (ex. l’Instagram d’une asso), en icône ou en bouton.</li>
         <li><b>Largeur du site</b> : ⚙ Réglages → Général → « Largeur du site » (Toute la page, Large, Centré) et les marges sur les côtés.</li>
         <li><b>Ajouter un élément</b> : bouton <b>＋ Ajouter</b> en haut à gauche, puis glisse l’élément dans la page (ou clique dessus). Ou le rond jaune <b>+</b> sous un élément.</li>
@@ -2421,19 +2433,22 @@
       pj.length ? h('optgroup', { label: 'Projets' }, pj.map(p => h('option', { value: p.id }, p.titre))) : null);
     s.value = st.pageId;
   }
-  function setDevice(d) {
+  function setDevice(d, quiet) {
     st.device = d;
-    const fw = $('#frameWrap'), ident = d === 'mobile' && IDENT();
+    const fw = $('#frameWrap'), mm = mobMode(), ident = d === 'mobile' && mm !== 'adapte';
     fw.className = 'frame-wrap ' + d + (ident ? ' ident' : '');
-    // Copie exacte : l'aperçu téléphone montre la page de l'ordinateur, réduite (comme sur un vrai téléphone)
-    const ref = Math.max(1000, Math.min(2560, +ED.data.site.largeurRef || 1440));
-    fw.style.setProperty('--refw', ref + 'px'); fw.style.setProperty('--fscale', (374 / ref).toFixed(4));
+    // Optimisé / copie exacte : l'aperçu téléphone montre la page dessinée plus large, réduite (comme sur un vrai téléphone)
+    const mob = ED.data.site.mobile || {};
+    const w = mm === 'identique' ? Math.max(1000, Math.min(2560, +ED.data.site.largeurRef || 1440)) : Math.max(560, Math.min(1200, +mob.largeur || 800));
+    fw.style.setProperty('--refw', w + 'px'); fw.style.setProperty('--fscale', (374 / w).toFixed(4));
+    fw.dataset.lbl = mm === 'identique' ? 'Copie exacte de l’ordinateur · lecture seule' : 'Version optimisée · lecture seule';
     document.body.classList.toggle('dev-mobile', d === 'mobile');
     $$('.dev button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
     if (win && win.SITE && win.SITE.fit) win.SITE.fit();
     setTimeout(() => { if (win && win.SITE && win.SITE.fit) win.SITE.fit(); ov.draw(); }, 400);
     if (st.sel) buildPanel();
-    if (ident) ED.toast('📱 Sur téléphone, ton site est la copie exacte de l’ordinateur, en plus petit. Cet aperçu est en lecture seule : modifie en mode 🖥 Ordinateur.', 'ok', 6000);
+    if (quiet) { /* changement de page */ }
+    else if (ident) ED.toast(mm === 'identique' ? '📱 Sur téléphone, ton site est la copie exacte de l’ordinateur, en plus petit. Aperçu en lecture seule : modifie en mode 🖥 Ordinateur.' : '📱 Version optimisée : même disposition que l’ordinateur, texte agrandi pour être lisible. Aperçu en lecture seule : modifie en mode 🖥 Ordinateur.', 'ok', 6000);
     else if (d === 'mobile' && !ED.ls.get('portfolio-astuce-mobile')) { ED.ls.set('portfolio-astuce-mobile', '1'); ED.toast('📱 Version téléphone : les tailles, espacements et positions que tu changes maintenant ne s’appliquent qu’au téléphone.', 'ok', 7000); }
     setTimeout(() => ov.draw(), 350);
   }
