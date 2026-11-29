@@ -34,7 +34,7 @@ window.CONTENU = {
     "url": "https://instagram.com/yoann_smn"
    },
    {
-    "nom": "Instagram",
+    "nom": "Instagram 205.mp3",
     "url": "https://instagram.com/205.mp3"
    },
    {
@@ -52,14 +52,16 @@ window.CONTENU = {
   "mobile": {
    "colonnes": "cote",
    "echelle": 90,
-   "disposition": "ordi"
+   "disposition": "ordi",
+   "mode": "identique"
   },
   "genresInit": true,
   "mobileV": 4,
   "largeurSite": "pleine",
   "marges": "",
   "margesM": "",
-  "migV7": 1
+  "migV7": 1,
+  "largeurRef": "1680"
  },
  "pages": [
   {
@@ -753,7 +755,13 @@ window.CONTENU = {
        "k": "reseaux",
        "c": {
         "style": "icones-texte",
-        "taille": 40
+        "taille": 40,
+        "source": "choix",
+        "choix": [
+         "https://instagram.com/yoann_smn",
+         "https://www.linkedin.com/in/yoann-simonneau-b320b9261/"
+        ],
+        "liens": []
        },
        "s": {
         "decalX": -187,
@@ -2090,7 +2098,17 @@ window.CONTENU = {
        "k": "reseaux",
        "c": {
         "style": "icones",
-        "taille": 40
+        "taille": 40,
+        "source": "choix",
+        "choix": [
+         "https://instagram.com/205.mp3"
+        ],
+        "liens": [
+         {
+          "nom": "",
+          "url": ""
+         }
+        ]
        },
        "s": {
         "largeur": 19,
@@ -2257,16 +2275,16 @@ window.CONTENU = {
    "titre": "DEPARTURE",
    "type": "projet",
    "menu": false,
-   "masquer": true,
+   "masquer": false,
    "navigation": true,
    "carte": {
-    "vignette": "images/films/projet-4/vignette.jpg",
+    "vignette": "images/bibliotheque/cover-tlq0p.webp",
     "genre": "Clip",
     "genres": [
      "Clip"
     ],
     "roles": [
-     "Rôle à compléter"
+     "Chargé de Production"
     ],
     "animation": "",
     "animSurvol": "",
@@ -2346,7 +2364,20 @@ window.CONTENU = {
        "id": "bv519jh65",
        "k": "texte",
        "c": {
-        "html": "<h2>Titre du texte</h2><p>Raconte ici l&#39;histoire du projet.</p>"
+        "html": "<h2>A choreographic short film about what remains after goodbye.</h2>"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "g"
+      },
+      {
+       "id": "bgg9luz62",
+       "k": "texte",
+       "c": {
+        "html": "<p>Le film s’inspire d’un ressenti à la fois personnel et universel : celui des relations fortes interrompues sans explication, des liens qui s’arrêtent net mais continuent de vivre dans la mémoire. Il évoque ces absences qui obligent à se reconstruire autrement, longtemps après le départ.</p><p>La danse est au cœur du film. Elle représente à la fois le lien qui unissait les personnages et la mémoire de ce lien. Le groupe incarne une famille choisie, soudée par la danse et l’amitié. Cette notion fait écho à l’identité du collectif Noktūrne, pour qui le groupe est un espace important dans leur façon d’évoluer au quotidien.</p><p>Departure est une œuvre sensible et cinématographique, qui cherche à créer une émotion nostalgique, et à laisser une empreinte durable chez le spectateur. Ce film naît dans un contexte où les ruptures amicales, géographiques, émotionnelles sont devenues structurelles pour une génération en mouvement permanent.</p>"
        },
        "s": {},
        "t": {},
@@ -2362,11 +2393,11 @@ window.CONTENU = {
         "lignes": [
          {
           "label": "Durée",
-          "valeur": ""
+          "valeur": "4 min"
          },
          {
           "label": "Format",
-          "valeur": ""
+          "valeur": "16mm Analog"
          }
         ],
         "colonnes": 1
@@ -2377,6 +2408,237 @@ window.CONTENU = {
         "type": ""
        },
        "col": "d"
+      },
+      {
+       "id": "b8om2ta7v",
+       "k": "credits",
+       "c": {
+        "lignes": [
+         {
+          "fonction": "Réalisation",
+          "noms": "Jules RICORDEAU"
+         },
+         {
+          "fonction": "Production",
+          "noms": "ZION"
+         },
+         {
+          "fonction": "Directeur de Production",
+          "noms": "Yoann SIMONNEAU"
+         },
+         {
+          "fonction": "Chorégraphie",
+          "noms": "Ayaba AMAVI & Iman SAHLI"
+         },
+         {
+          "fonction": "Collectif de danse",
+          "noms": "NOKTŪRNE"
+         },
+         {
+          "fonction": "Musique",
+          "noms": "Hugo FOURLIN"
+         }
+        ]
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "d"
+      }
+     ],
+     "s": {},
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "sju9guf75",
+     "type": "encadre",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "b05svvf75",
+       "k": "titre",
+       "c": {
+        "texte": "Mon travail sur le projet",
+        "niveau": "h2",
+        "taille": "texte",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "bkafl7f75",
+       "k": "surtitre",
+       "c": {
+        "texte": "CHARGÉ DE PRODUCTION"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "bvu89xf75",
+       "k": "texte",
+       "c": {
+        "html": "<p></p><ul><li>Recherche de subventions / mécénats&nbsp;</li><li>Elaboration de dossiers de productions&nbsp;</li><li><span style=\"background-color:rgba(0, 0, 0, 0)\">Elaboration du budget global et détaillé</span></li><li>Planning général et détaillé</li><li>Recherche de lieux et négociation des prix</li></ul><p></p>"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "encadre": true,
+      "pt": 0,
+      "pb": 20
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "sumuxvamd",
+     "type": "image",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "b4c8vb2u2",
+       "k": "titre",
+       "c": {
+        "texte": "Collectif NOKTŪRNE",
+        "niveau": "h2",
+        "taille": "bloc",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "b0mn9mamd",
+       "k": "image",
+       "c": {
+        "img": {
+         "src": "images/bibliotheque/collectif-tatss.webp",
+         "nr": 1.907,
+         "nrs": "images/bibliotheque/collectif-tatss.webp"
+        },
+        "legende": "",
+        "legendeOn": false,
+        "largeur": 100,
+        "hauteur": 0
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "pt": 0
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "samsxe2zt",
+     "type": "galerie",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "bf1odg7o9",
+       "k": "titre",
+       "c": {
+        "texte": "Références Photographiques",
+        "niveau": "h2",
+        "taille": "bloc",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "bzginu2zt",
+       "k": "galerie",
+       "c": {
+        "disposition": "mosaique",
+        "rangees": "auto",
+        "colonnes": 3,
+        "colonnesM": "",
+        "espacement": 12,
+        "ratio": "4/3",
+        "hauteurRang": 300,
+        "hauteurBande": 440,
+        "defilementAuto": false,
+        "survol": "",
+        "images": [
+         {
+          "src": "images/bibliotheque/1-tfera.webp",
+          "nr": 1.7474,
+          "nrs": "images/bibliotheque/1-tfera.webp"
+         },
+         {
+          "src": "images/bibliotheque/2-tfg01.webp",
+          "nr": 1.5644,
+          "nrs": "images/bibliotheque/2-tfg01.webp"
+         },
+         {
+          "src": "images/bibliotheque/3-tfgwm.webp",
+          "nr": 1.4843,
+          "nrs": "images/bibliotheque/3-tfgwm.webp"
+         },
+         {
+          "src": "images/bibliotheque/4-tfi3z.webp",
+          "nr": 1.5339,
+          "nrs": "images/bibliotheque/4-tfi3z.webp"
+         },
+         {
+          "src": "images/bibliotheque/5-tfjjp.webp",
+          "nr": 1.7757,
+          "nrs": "images/bibliotheque/5-tfjjp.webp"
+         },
+         {
+          "src": "images/bibliotheque/6-tfkp1.webp",
+          "nr": 1.4881,
+          "nrs": "images/bibliotheque/6-tfkp1.webp"
+         }
+        ]
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
       }
      ],
      "s": {},
@@ -2756,6 +3018,38 @@ window.CONTENU = {
   }
  ],
  "bibliotheque": [
+  {
+   "src": "images/bibliotheque/cover-tlq0p.webp",
+   "nom": "Cover"
+  },
+  {
+   "src": "images/bibliotheque/6-tfkp1.webp",
+   "nom": "6"
+  },
+  {
+   "src": "images/bibliotheque/5-tfjjp.webp",
+   "nom": "5"
+  },
+  {
+   "src": "images/bibliotheque/4-tfi3z.webp",
+   "nom": "4"
+  },
+  {
+   "src": "images/bibliotheque/3-tfgwm.webp",
+   "nom": "3"
+  },
+  {
+   "src": "images/bibliotheque/2-tfg01.webp",
+   "nom": "2"
+  },
+  {
+   "src": "images/bibliotheque/1-tfera.webp",
+   "nom": "1"
+  },
+  {
+   "src": "images/bibliotheque/collectif-tatss.webp",
+   "nom": "Collectif"
+  },
   {
    "src": "images/bibliotheque/cover-schjv.webp",
    "nom": "COVER"
