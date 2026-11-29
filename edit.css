@@ -1,0 +1,120 @@
+/* Couche d'édition, injectée dans le site quand il est ouvert dans l'éditeur */
+html.is-edit .anim { opacity: 1; }
+html.is-edit .anim.in { animation: none; }
+html.is-edit .anim.replay { animation: var(--an, a-fade-up) var(--ad, .9s) cubic-bezier(.2, .7, .2, 1) var(--adl, 0s) both; }
+html.is-edit .reveal { opacity: 1; transform: none; }
+html.is-edit iframe { pointer-events: none; }
+html.is-edit .cov-media img { animation: none; }
+html.is-edit .hdr { position: relative; }
+html.is-edit body.grain-on::after { display: none; }
+html.ed-dragging, html.ed-dragging * { cursor: grabbing !important; user-select: none !important; }
+
+[data-e] { cursor: text; outline: none; min-width: 24px; }
+[data-e]:empty::before { content: attr(data-ph); opacity: .35; font-style: italic; pointer-events: none; }
+.rich[data-e]:empty { min-height: 1.6em; }
+[data-e].is-editing { outline: 1px dashed #8a9bff; outline-offset: 6px; cursor: text; }
+[data-img], [data-zone] { cursor: pointer; }
+[data-zone]:hover { outline: 1px dashed rgba(138, 155, 255, .7); outline-offset: -4px; }
+.ed-empty { border: 1px dashed rgba(255, 255, 255, .25); padding: 30px 20px; text-align: center; color: #aaa; cursor: pointer; border-radius: 10px; font: 14px system-ui, sans-serif; }
+.ed-empty:hover { border-color: #8a9bff; color: #fff; background: rgba(138, 155, 255, .06); }
+.ed-empty.big { margin: 80px auto; max-width: 560px; padding: 50px 20px; font-size: 16px; }
+.ed-hint { color: #8a9bff; font: italic 13px system-ui, sans-serif; }
+.ed-badge { position: absolute; right: 12px; bottom: 12px; z-index: 3; background: rgba(0, 0, 0, .65); color: #fff; font: 12px system-ui, sans-serif; padding: 6px 10px; border-radius: 999px; }
+.ftr-off { opacity: .55; font-style: italic; }
+.edo-target { outline: 3px solid #8a9bff !important; outline-offset: -3px; }
+
+#edo { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2147483000; pointer-events: none; font: 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #15151a; }
+#edo > * { position: absolute; display: none; }
+#edo > .on { display: flex; }
+.edo-hbox, .edo-sbox, .edo-elbox { pointer-events: none; }
+.edo-hbox { border: 1px dashed rgba(138, 155, 255, .85); }
+.edo-sbox { border: 2px solid #8a9bff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); }
+.edo-elbox { border: 1px solid rgba(138, 155, 255, .95); border-radius: 3px; }
+.edo-bar, .edo-img, .edo-item, .edo-rt { pointer-events: auto; align-items: center; gap: 1px; background: #fff; border-radius: 9px; padding: 3px; box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
+.edo-img { transform: translateX(-100%); }
+#edo button { all: unset; cursor: pointer; padding: 6px 9px; border-radius: 6px; font: 500 12.5px/1 system-ui, -apple-system, sans-serif; color: #15151a; white-space: nowrap; }
+#edo > button { position: absolute; display: none; }
+#edo > button.on { display: flex; }
+#edo button:hover { background: #eef0ff; }
+#edo .danger { color: #d33; }
+#edo .edo-grab { cursor: grab; font-size: 15px; padding: 4px 8px; }
+.edo-name { white-space: nowrap; padding: 0 8px 0 6px; font-weight: 700; font-size: 11px; color: #5866d0; text-transform: uppercase; letter-spacing: .06em; }
+#edo .edo-add { pointer-events: auto; background: #8a9bff; color: #0b0b0d; border-radius: 999px; padding: 7px 14px; font-weight: 700; transform: translate(-50%, -50%); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+#edo .edo-add:hover { background: #a7b4ff; }
+#edo .edo-pen { pointer-events: auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; background: #8a9bff; color: #000; display: none; align-items: center; justify-content: center; transform: translate(-50%, -50%); box-shadow: 0 4px 12px rgba(0, 0, 0, .4); font-size: 13px; }
+#edo .edo-pen.on { display: flex; }
+.edo-rs, .edo-rsw, .edo-move { pointer-events: auto; width: 30px; height: 30px; border-radius: 8px; background: #fff; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); font-size: 15px; user-select: none; touch-action: none; }
+.edo-rs, .edo-rsw { cursor: nwse-resize; }
+.edo-move { cursor: move; }
+.edo-drop { height: 4px; background: #8a9bff; border-radius: 2px; box-shadow: 0 0 0 4px rgba(138, 155, 255, .3); }
+.edo-ghost, .edo-tip { background: #15151a; color: #fff; padding: 7px 11px; border-radius: 7px; transform: translate(14px, 14px); font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.edo-tip { transform: none; }
+.edo-rt { background: #15151a; }
+#edo .edo-rt button { color: #fff; }
+#edo .edo-rt button:hover { background: #2c2c36; }
+.edo-color { position: relative; color: #fff; font-weight: 700; padding: 5px 9px; border-radius: 6px; cursor: pointer; border-bottom: 3px solid #8a9bff; }
+.edo-color input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* ---------- v3 : éléments à l'intérieur des sections ---------- */
+.edo-bbox, .edo-bsel { pointer-events: none; border-radius: 4px; }
+.edo-bbox { border: 1px dashed rgba(255, 196, 92, .9); }
+.edo-bsel { border: 2px solid #ffc45c; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.edo-bbar { pointer-events: auto; align-items: center; gap: 0; background: #ffc45c; border-radius: 7px; padding: 2px; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); }
+#edo .edo-bbar button { padding: 5px 7px; font-size: 12px; color: #1b1400; }
+#edo .edo-bbar button:hover { background: rgba(255, 255, 255, .55); }
+#edo .edo-bbar .danger { color: #a40000; }
+.edo-bname { white-space: nowrap; padding: 0 6px 0 5px; font-weight: 700; font-size: 10.5px; color: #3d2b00; text-transform: uppercase; letter-spacing: .05em; }
+#edo .edo-badd { pointer-events: auto; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: #ffc45c; color: #1b1400; font-weight: 800; font-size: 16px; align-items: center; justify-content: center; transform: translate(-50%, -50%); box-shadow: 0 4px 12px rgba(0, 0, 0, .45); }
+#edo .edo-badd:hover { background: #ffd789; }
+[data-bid] { min-height: 8px; }
+.ed-empty.small { padding: 16px 12px; font-size: 13px; border-radius: 8px; margin: 6px 0; }
+.stack:empty, .deux-g:empty, .deux-d:empty { min-height: 40px; }
+.tl-logo-vide { border: 1px dashed rgba(255, 255, 255, .3); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #888; font: 11px system-ui, sans-serif; cursor: pointer; aspect-ratio: 1; }
+.tl-logo-vide:hover { border-color: #ffc45c; color: #fff; }
+.gi-empty { cursor: pointer; }
+#edo .ico { display: none; }
+.edo-bar.compact .edo-name, .edo-bar.compact .lbl { display: none; }
+.edo-bar.compact [data-a="s-style"] { display: none !important; }
+#edo .edo-bar.compact button { padding: 6px 7px; }
+
+/* ---------- v4 : poignées de taille, poignée de déplacement, lignes ---------- */
+.edo-h, .edo-grip { pointer-events: auto; width: 22px; height: 22px; border-radius: 6px; background: rgba(255, 255, 255, .92); color: #15151a; align-items: center; justify-content: center; font: 700 13px/1 system-ui, sans-serif; box-shadow: 0 3px 10px rgba(0, 0, 0, .5); user-select: none; touch-action: none; opacity: .8; transition: opacity .15s, transform .15s; }
+.edo-h:hover, .edo-grip:hover { opacity: 1; transform: scale(1.15); background: #fff; }
+.edo-h-bw, .edo-h-sw { cursor: ew-resize; }
+.edo-h-col { cursor: col-resize; background: #8a9bff; color: #fff; }
+.edo-h-iw { cursor: nwse-resize; width: 26px; height: 26px; font-size: 15px; }
+.edo-h-ih, .edo-h-gh, .edo-h-ch, .edo-h-pt, .edo-h-pb { cursor: ns-resize; }
+.edo-h-pt, .edo-h-pb { background: rgba(138, 155, 255, .9); color: #fff; }
+.edo-grip { cursor: grab; width: 22px; height: 26px; background: #ffc45c; color: #1b1400; font-size: 15px; opacity: .95; }
+.edo-bname.edo-grab { cursor: grab; }
+.edo-itbox { pointer-events: none; border: 1px dashed rgba(95, 211, 154, .95); border-radius: 4px; }
+.edo-itbar { pointer-events: auto; align-items: center; background: #5fd39a; border-radius: 7px; padding: 2px; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+#edo .edo-itbar button { padding: 4px 6px; font-size: 11.5px; color: #062616; }
+#edo .edo-itbar button:hover { background: rgba(255, 255, 255, .5); }
+#edo .edo-itbar .danger { color: #8a0000; }
+.ed-additem { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; padding: 7px 14px; border: 1px dashed rgba(95, 211, 154, .7); border-radius: 999px; color: #5fd39a; font: 600 12.5px/1 system-ui, sans-serif; cursor: pointer; }
+.ed-additem:hover { background: rgba(95, 211, 154, .12); color: #fff; }
+.ed-additem.add-pill { margin-top: 0; padding: 5px 10px; min-width: 26px; }
+.chips .ed-li { border: 0; padding: 0; }
+.btns .ed-additem { margin-top: 0; }
+html.is-edit .pill:empty { display: inline-block; min-width: 40px; min-height: 12px; }
+.filtres .ed-addg { border-style: dashed !important; border-color: #5fd39a !important; color: #5fd39a !important; background: transparent !important; }
+.filtres .ed-addg:hover { color: #fff !important; }
+html.is-edit .gal-rangees .gi, html.is-edit .gal-mosaique .gi { min-height: 30px; }
+.edo-bar, .edo-bbar, .edo-itbar, .edo-img, .edo-rt, .edo-badd, .edo-add { z-index: 5; }
+.edo-h, .edo-grip, .edo-rs, .edo-rsw, .edo-move { z-index: 3; }
+
+/* ---------- v5 : groupes, dépôt côte à côte ---------- */
+.edo-drop.vert { box-shadow: 0 0 0 4px rgba(255, 196, 92, .35); background: #ffc45c; }
+html.is-edit .bl-groupe { outline: 1px dashed rgba(255, 196, 92, .28); outline-offset: 2px; }
+html.is-edit .bl-groupe.grp-st-aucun { outline-color: rgba(255, 196, 92, .18); }
+html.is-edit .grp-in:empty, html.is-edit .grp-in > .ed-empty { min-height: 60px; }
+html.is-edit .grp-ligne > .ed-empty { flex: 1; }
+/* v6 : où la photo sera posée pendant un glisser */
+.edo-t-l, .edo-t-r { position: relative; }
+.edo-t-l::before, .edo-t-r::before { content: ''; position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 3px; background: #f5c518; z-index: 6; pointer-events: none; }
+.edo-t-l::before { left: 0; } .edo-t-r::before { right: 0; }
+.edo-t-top, .edo-t-bot { position: relative; }
+.edo-t-top::before, .edo-t-bot::before { content: ''; position: absolute; left: 0; right: 0; height: 4px; border-radius: 3px; background: #f5c518; z-index: 6; pointer-events: none; }
+.edo-t-top::before { top: -3px; } .edo-t-bot::before { bottom: -3px; }
+#edo .edo-bbar button.on { background: rgba(0, 0, 0, .22); border-radius: 6px; }
