@@ -6,7 +6,7 @@ window.CONTENU = {
  "version": 3,
  "site": {
   "nom": "Yoann SIMONNEAU",
-  "titreOnglet": "Yoann SIMONNEAU — Producteur & réalisateur",
+  "titreOnglet": "Yoann SIMONNEAU — Chargé de Production",
   "descriptionGoogle": "Portfolio de Yoann SIMONNEAU : production et réalisation de films à l'esthétique futuriste.",
   "theme": {
    "fond": "#000000",
