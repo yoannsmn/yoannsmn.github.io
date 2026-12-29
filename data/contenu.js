@@ -2198,7 +2198,7 @@ window.CONTENU = {
    "menu": false,
    "navigation": true,
    "carte": {
-    "vignette": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-rx3ij.webp",
+    "vignette": "images/bibliotheque/1-capture-d-ecran-2026-12-29-170831-xcise.webp",
     "genre": "Court-métrage",
     "genres": [
      "Court-métrage"
@@ -2281,28 +2281,19 @@ window.CONTENU = {
         "survol": "",
         "images": [
          {
-          "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp",
-          "nr": 2.3597,
-          "nrs": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-0-rognee-pbzne.webp",
-          "superposition": {
-           "opacite": 3
-          }
+          "src": "images/bibliotheque/2-capture-d-ecran-2026-12-29-171002-xcla1.webp",
+          "nr": 2.3555,
+          "nrs": "images/bibliotheque/2-capture-d-ecran-2026-12-29-171002-xcla1.webp"
          },
          {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-45-slnls.webp",
-          "nr": 2.1277,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-45-slnls.webp",
-          "superposition": {
-           "opacite": 25
-          }
+          "src": "images/bibliotheque/3-capture-d-ecran-2026-12-29-171104-xcmou.webp",
+          "nr": 2.3726,
+          "nrs": "images/bibliotheque/3-capture-d-ecran-2026-12-29-171104-xcmou.webp"
          },
          {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-48-slrab.webp",
-          "nr": 2.1248,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-48-slrab.webp",
-          "superposition": {
-           "opacite": 19
-          }
+          "src": "images/bibliotheque/4-capture-d-ecran-2026-12-29-171246-xco1t.webp",
+          "nr": 2.3803,
+          "nrs": "images/bibliotheque/4-capture-d-ecran-2026-12-29-171246-xco1t.webp"
          }
         ],
         "rangees": "auto"
@@ -2509,14 +2500,24 @@ window.CONTENU = {
         "survol": "",
         "images": [
          {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-47-slpx0.webp",
-          "nr": 2.1136,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-47-slpx0.webp"
+          "src": "images/bibliotheque/14-capture-d-ecran-2026-12-29-172142-xd1b8.webp",
+          "nr": 2.3702,
+          "nrs": "images/bibliotheque/14-capture-d-ecran-2026-12-29-172142-xd1b8.webp"
          },
          {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-46-sloq7.webp",
-          "nr": 2.1164,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-46-sloq7.webp"
+          "src": "images/bibliotheque/10-capture-d-ecran-2026-12-29-171731-xcw20.webp",
+          "nr": 2.3318,
+          "nrs": "images/bibliotheque/10-capture-d-ecran-2026-12-29-171731-xcw20.webp"
+         },
+         {
+          "src": "images/bibliotheque/16-capture-d-ecran-2026-12-29-172355-xd45b.webp",
+          "nr": 2.352,
+          "nrs": "images/bibliotheque/16-capture-d-ecran-2026-12-29-172355-xd45b.webp"
+         },
+         {
+          "src": "images/bibliotheque/13-capture-d-ecran-2026-12-29-171952-xcztr.webp",
+          "nr": 2.3834,
+          "nrs": "images/bibliotheque/13-capture-d-ecran-2026-12-29-171952-xcztr.webp"
          },
          {
           "src": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-slmf9.webp",
@@ -2524,14 +2525,9 @@ window.CONTENU = {
           "nrs": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-slmf9.webp"
          },
          {
-          "src": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-49-slsjt.webp",
-          "nr": 2.122,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-16-at-12-33-49-slsjt.webp"
-         },
-         {
-          "src": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-3-sll4b.webp",
-          "nr": 2.3632,
-          "nrs": "images/films/resonances/whatsapp-image-2026-11-09-at-18-54-01-3-sll4b.webp"
+          "src": "images/bibliotheque/5-capture-d-ecran-2026-12-29-171314-xcpbd.webp",
+          "nr": 2.3548,
+          "nrs": "images/bibliotheque/5-capture-d-ecran-2026-12-29-171314-xcpbd.webp"
          }
         ]
        },
@@ -2918,6 +2914,110 @@ window.CONTENU = {
   }
  ],
  "bibliotheque": [
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-16-at-12-33-50-xdgtk.webp",
+   "nom": "WhatsApp Image 2026-11-16 at 12.33.50"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-16-at-12-33-49-xdfdm.webp",
+   "nom": "WhatsApp Image 2026-11-16 at 12.33.49"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-16-at-12-33-48-xde6i.webp",
+   "nom": "WhatsApp Image 2026-11-16 at 12.33.48"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-16-at-12-33-47-xdcx4.webp",
+   "nom": "WhatsApp Image 2026-11-16 at 12.33.47"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-16-at-12-33-46-xdbol.webp",
+   "nom": "WhatsApp Image 2026-11-16 at 12.33.46"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-16-at-12-33-45-xdaev.webp",
+   "nom": "WhatsApp Image 2026-11-16 at 12.33.45"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-01-xd93c.webp",
+   "nom": "WhatsApp Image 2026-11-09 at 18.54.01"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-01-3-xd7rb.webp",
+   "nom": "WhatsApp Image 2026-11-09 at 18.54.01 (3)"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-01-2-xd6hf.webp",
+   "nom": "WhatsApp Image 2026-11-09 at 18.54.01 (2)"
+  },
+  {
+   "src": "images/bibliotheque/whatsapp-image-2026-11-09-at-18-54-01-1-xd5ef.webp",
+   "nom": "WhatsApp Image 2026-11-09 at 18.54.01 (1)"
+  },
+  {
+   "src": "images/bibliotheque/16-capture-d-ecran-2026-12-29-172355-xd45b.webp",
+   "nom": "16-Capture d'écran 2026-12-29 172355"
+  },
+  {
+   "src": "images/bibliotheque/15-capture-d-ecran-2026-12-29-172241-xd2sj.webp",
+   "nom": "15-Capture d'écran 2026-12-29 172241"
+  },
+  {
+   "src": "images/bibliotheque/14-capture-d-ecran-2026-12-29-172142-xd1b8.webp",
+   "nom": "14-Capture d'écran 2026-12-29 172142"
+  },
+  {
+   "src": "images/bibliotheque/13-capture-d-ecran-2026-12-29-171952-xcztr.webp",
+   "nom": "13-Capture d'écran 2026-12-29 171952"
+  },
+  {
+   "src": "images/bibliotheque/12-capture-d-ecran-2026-12-29-171852-xcypd.webp",
+   "nom": "12-Capture d'écran 2026-12-29 171852"
+  },
+  {
+   "src": "images/bibliotheque/11-capture-d-ecran-2026-12-29-171821-xcxm6.webp",
+   "nom": "11-Capture d'écran 2026-12-29 171821"
+  },
+  {
+   "src": "images/bibliotheque/10-capture-d-ecran-2026-12-29-171731-xcw20.webp",
+   "nom": "10-Capture d'écran 2026-12-29 171731"
+  },
+  {
+   "src": "images/bibliotheque/9-capture-d-ecran-2026-12-29-171601-xcur8.webp",
+   "nom": "9-Capture d'écran 2026-12-29 171601"
+  },
+  {
+   "src": "images/bibliotheque/8-capture-d-ecran-2026-12-29-171541-xctg4.webp",
+   "nom": "8-Capture d'écran 2026-12-29 171541"
+  },
+  {
+   "src": "images/bibliotheque/7-capture-d-ecran-2026-12-29-171422-xcse2.webp",
+   "nom": "7-Capture d'écran 2026-12-29 171422"
+  },
+  {
+   "src": "images/bibliotheque/6-capture-d-ecran-2026-12-29-171401-xcqo4.webp",
+   "nom": "6-Capture d'écran 2026-12-29 171401"
+  },
+  {
+   "src": "images/bibliotheque/5-capture-d-ecran-2026-12-29-171314-xcpbd.webp",
+   "nom": "5-Capture d'écran 2026-12-29 171314"
+  },
+  {
+   "src": "images/bibliotheque/4-capture-d-ecran-2026-12-29-171246-xco1t.webp",
+   "nom": "4-Capture d'écran 2026-12-29 171246"
+  },
+  {
+   "src": "images/bibliotheque/3-capture-d-ecran-2026-12-29-171104-xcmou.webp",
+   "nom": "3-Capture d'écran 2026-12-29 171104"
+  },
+  {
+   "src": "images/bibliotheque/2-capture-d-ecran-2026-12-29-171002-xcla1.webp",
+   "nom": "2-Capture d'écran 2026-12-29 171002"
+  },
+  {
+   "src": "images/bibliotheque/1-capture-d-ecran-2026-12-29-170831-xcise.webp",
+   "nom": "1-Capture d'écran 2026-12-29 170831"
+  },
   {
    "src": "images/bibliotheque/20261216-124231-r1yjy-rognee-r3tab.webp",
    "nom": "20261216_124231 (rognée)"
