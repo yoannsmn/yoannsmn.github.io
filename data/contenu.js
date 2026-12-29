@@ -469,7 +469,7 @@ window.CONTENU = {
        "id": "bff364h65",
        "k": "texte",
        "c": {
-        "html": "<p>Je m'appelle Yoann Simonneau, je suis chargé de production, j'aime me mettre au service de projets et de personnes ayant une vision singulière, dans la musique, le clip et le cinéma, afin d'y apporter mon énergie, mon organisation et ma rigueur pour les aider à les concrétiser. Mon but sera toujours de privilégier la créativité en établissant un cadre bienveillant dans lequel chaque personne se sent à l'aise.</p><p>Ingénieur de formation, spécialisé en gestion de projet, je me suis reconverti dans la production audiovisuelle pour m'épanouir dans un milieu qui me ressemble et où je retrouve ce que je sais faire : planifier, coordonner, tenir un budget et gérer les imprévus.</p><p>Je suis co-président de deux associations de production audiovisuelle et musicale, Studio 205 et OMIRA Films, avec lesquelles j'ai produit des formats variés (courts-métrages, docu, ...) tout en produisant de la musique de mon coté depuis maintenant 5 ans. Au sein de mon groupe, je suis artiste interprète, mixeur, arrangeur vocal, directeur artistique, chargé de communication, je filme et monte nos vidéos. Cette double casquette m'a appris à comprendre aussi bien les besoins d'un artiste que les contraintes d'une production.</p><p>Mes inspirations s'étendent de Blade Runner aux clips PNL, en passant par Fallen Angels ou encore l'univers artistique de Dajak pour lequel j'ai beaucoup d'affection.</p><p>En bref je souhaite apporter et produire des œuvres avec une esthétique futuriste, épurée, parfois liminaire dans des univers et contextes sombres et mélancoliques. A termes, je souhaite rallier les genres en faisant des ponts entre clips, courts et longs métrage pour permettre à des artistes et réalisateurs de proposer des univers riches et variés.</p>"
+        "html": "<p>Je m'appelle Yoann Simonneau, je suis chargé de production, j'aime me mettre au service de projets et de personnes ayant une vision singulière, dans la musique, le clip et le cinéma, afin d'y apporter mon énergie, mon organisation et ma rigueur pour les aider à les concrétiser. Mon but sera toujours de privilégier la créativité en établissant un cadre bienveillant dans lequel chaque personne se sent à l'aise.</p><p>Ingénieur de formation, spécialisé en gestion de projet, je me suis reconverti dans la production audiovisuelle pour m'épanouir dans un milieu qui me ressemble et où je retrouve ce que je sais faire : planifier, coordonner, tenir un budget et gérer les imprévus.</p><p>Je suis co-président de deux associations de production audiovisuelle et musicale, Studio 205 et OMIRA Films, avec lesquelles j'ai produit des formats variés (courts-métrages, docu, ...) tout en produisant de la musique de mon coté depuis maintenant 5 ans. Au sein de mon groupe, je suis artiste interprète, mixeur, arrangeur vocal, directeur artistique, chargé de communication, je filme et monte nos vidéos. Cette double casquette m'a appris à comprendre aussi bien les besoins d'un artiste que les contraintes d'une production.</p><p>Mes inspirations s'étendent de Blade Runner aux clips de PNL, en passant par Fallen Angels ou encore l'univers artistique de Dajak pour lequel j'ai beaucoup d'affection.</p><p>En bref je souhaite apporter et produire des œuvres avec une esthétique futuriste, épurée, parfois liminaire dans des univers et contextes sombres et mélancoliques. A termes, je souhaite rallier les genres en faisant des ponts entre clips, courts et longs métrage pour permettre à des artistes et réalisateurs de proposer des univers riches et variés.</p>"
        },
        "s": {
         "largeur": 78
@@ -525,7 +525,7 @@ window.CONTENU = {
        "k": "document",
        "c": {
         "texte": "TÉLÉCHARGER MON CV",
-        "src": "documents/yoann-simonneau-cv-wuia2.pdf",
+        "src": "documents/cv-yoann-simonneau-q8haj.pdf",
         "style": "contour"
        },
        "s": {
@@ -2558,19 +2558,19 @@ window.CONTENU = {
   },
   {
    "id": "projet-4",
-   "titre": "DEPARTURE",
+   "titre": "DEUX MONDES",
    "type": "projet",
    "menu": false,
    "masquer": false,
    "navigation": true,
    "carte": {
-    "vignette": "images/bibliotheque/cover-tlq0p.webp",
+    "vignette": "images/bibliotheque/20261216-170743-r0web.webp",
     "genre": "Clip",
     "genres": [
      "Clip"
     ],
     "roles": [
-     "Chargé de Production"
+     "Directeur de Production"
     ],
     "animation": "",
     "animSurvol": "",
@@ -2587,7 +2587,7 @@ window.CONTENU = {
        "id": "beyt58h65",
        "k": "titre",
        "c": {
-        "texte": "DEPARTURE",
+        "texte": "DEUX MONDES",
         "niveau": "h1",
         "taille": "page",
         "lettres": false
@@ -2639,6 +2639,63 @@ window.CONTENU = {
      }
     },
     {
+     "id": "s353l1h3g",
+     "type": "galerie",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "bydmzfh3g",
+       "k": "galerie",
+       "c": {
+        "disposition": "mosaique",
+        "rangees": "3",
+        "colonnes": 3,
+        "colonnesM": "",
+        "espacement": 55,
+        "ratio": "4/3",
+        "hauteurRang": 80,
+        "hauteurBande": 440,
+        "defilementAuto": false,
+        "survol": "",
+        "images": [
+         {
+          "src": "images/bibliotheque/20261216-172457-r21tl-rognee-r2t16.webp",
+          "nr": 1,
+          "nrs": "images/bibliotheque/20261216-172457-r21tl-rognee-r2t16.webp"
+         },
+         {
+          "src": "images/bibliotheque/20261216-124231-r1yjy-rognee-r3tab.webp",
+          "nr": 1,
+          "nrs": "images/bibliotheque/20261216-124231-r1yjy-rognee-r3tab.webp"
+         },
+         {
+          "src": "images/bibliotheque/20261216-164637-r20hd-rognee-r3fc9.webp",
+          "nr": 1,
+          "nrs": "images/bibliotheque/20261216-164637-r20hd-rognee-r3fc9.webp"
+         }
+        ],
+        "hauteurMax": 600,
+        "format": "16/9"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "pt": 16
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
      "id": "s9imu6h64",
      "type": "fiche",
      "layout": "deux",
@@ -2650,7 +2707,7 @@ window.CONTENU = {
        "id": "bv519jh65",
        "k": "texte",
        "c": {
-        "html": "<h2>A choreographic short film about what remains after goodbye.</h2>"
+        "html": "<h2>A DANCE SERIES IN THREE EPISODES ABOUT THE PLACES WE CREATE TO STAY FREE.</h2>"
        },
        "s": {},
        "t": {},
@@ -2663,7 +2720,7 @@ window.CONTENU = {
        "id": "bgg9luz62",
        "k": "texte",
        "c": {
-        "html": "<p>Le film s’inspire d’un ressenti à la fois personnel et universel : celui des relations fortes interrompues sans explication, des liens qui s’arrêtent net mais continuent de vivre dans la mémoire. Il évoque ces absences qui obligent à se reconstruire autrement, longtemps après le départ.</p><p>La danse est au cœur du film. Elle représente à la fois le lien qui unissait les personnages et la mémoire de ce lien. Le groupe incarne une famille choisie, soudée par la danse et l’amitié. Cette notion fait écho à l’identité du collectif Noktūrne, pour qui le groupe est un espace important dans leur façon d’évoluer au quotidien.</p><p>Departure est une œuvre sensible et cinématographique, qui cherche à créer une émotion nostalgique, et à laisser une empreinte durable chez le spectateur. Ce film naît dans un contexte où les ruptures amicales, géographiques, émotionnelles sont devenues structurelles pour une génération en mouvement permanent.</p>"
+        "html": "<p>Deux Mondes part d'un sentiment que nous connaissons bien : l'effervescence d'un lieu où l'on crée, seul ou ensemble, puis le choc du dehors, quand tout redevient monotone. La série se tient sur ce seuil, entre l'espace où l'on se sent libre et un monde où chacun finit par bouger de la même façon.</p><p>Tout commence par un danseur seul, porté par un piano joué en direct. Son élan gagne une peintre absorbée par sa toile, puis un groupe entier, dans un joyeux désordre de papiers, de livres et de couleurs. Dehors, sous un préau, les corps répètent le même geste mécanique. Les danseurs s'en détachent peu à peu, prennent de la place, jusqu'au conflit.</p><p>Le collectif NOKTŪRNE a imaginé cette série à la Cité Fertile, à Pantin, comme un portrait de ce que le groupe représente : un refuge. La danse y dit ce que créer ensemble rend possible, et ce qu'il en coûte de rester soi-même parmi les autres. Le collectif cherche à transmettre cet élan, l'envie de s'arracher au rythme commun pour retrouver les siens.</p>"
        },
        "s": {},
        "t": {},
@@ -2682,8 +2739,8 @@ window.CONTENU = {
           "valeur": "4 min"
          },
          {
-          "label": "Format",
-          "valeur": "16mm Analog"
+          "label": "Définition",
+          "valeur": "Pellicule S16"
          }
         ],
         "colonnes": 1
@@ -2701,12 +2758,16 @@ window.CONTENU = {
        "c": {
         "lignes": [
          {
-          "fonction": "Réalisation",
+          "fonction": "Réalisateur",
           "noms": "Jules RICORDEAU"
          },
          {
-          "fonction": "Production",
-          "noms": "ZION"
+          "fonction": "Production - Collectif",
+          "noms": "NOKTŪRNE"
+         },
+         {
+          "fonction": "Directeur de la Photographie",
+          "noms": "Benoît CHAIEB"
          },
          {
           "fonction": "Directeur de Production",
@@ -2717,12 +2778,12 @@ window.CONTENU = {
           "noms": "Ayaba AMAVI & Iman SAHLI"
          },
          {
-          "fonction": "Collectif de danse",
-          "noms": "NOKTŪRNE"
+          "fonction": "Artistes",
+          "noms": "Iman SAHLI - Julien DJIELE - William DOMIQUIN -Vianney AUDOIN - Elsa PROGREBNOI - MarieEdith ROBINNE - Hugo FOURLIN"
          },
          {
-          "fonction": "Musique",
-          "noms": "Hugo FOURLIN"
+          "fonction": "Équipe Technique ",
+          "noms": "Léa ARDITTI - Alix SITOLEUX - Manuela LE DAERON - Mael MONTORO - Laetitia PRIOUX - Néhémie DUFOUR - Juliette MOATY - Lise FERRAND -\nLéa MÉCÈNE - Tanaïs DEL MORAL -Flora DEROUICHE - Anne-Cécile TUBANZA - Marie-Léa MUAKA - Ambre Le COMPAGNON - Katell FERRY"
          }
         ]
        },
@@ -2732,67 +2793,68 @@ window.CONTENU = {
         "type": ""
        },
        "col": "d"
+      },
+      {
+       "id": "bw82m6m2s",
+       "k": "groupe",
+       "c": {
+        "blocs": [
+         {
+          "id": "b2us6ym2s",
+          "k": "titre",
+          "c": {
+           "texte": "Mon travail sur le projet",
+           "niveau": "h2",
+           "taille": "bloc",
+           "lettres": false
+          },
+          "s": {},
+          "t": {},
+          "a": {
+           "type": ""
+          }
+         },
+         {
+          "id": "bs0yq7m2s",
+          "k": "surtitre",
+          "c": {
+           "texte": "DIRECTEUR DE PRODUCTION"
+          },
+          "s": {},
+          "t": {},
+          "a": {
+           "type": ""
+          }
+         },
+         {
+          "id": "bgfqf0m2s",
+          "k": "texte",
+          "c": {
+           "html": "<p></p><ul><li>Elaboration du budget prévisionnel et final</li><li>Planning général et détaillé</li><li>Recherche de lieux et négociation des prix</li><li>Recrutements</li><li>Gestion des autorisations de tournage, locations matériel, logistiques, transports, chartes VHSS</li><li>Facturation client&nbsp;</li></ul><p></p>"
+          },
+          "s": {},
+          "t": {},
+          "a": {
+           "type": ""
+          }
+         }
+        ],
+        "disposition": "pile",
+        "style": "encadre",
+        "espace": 16,
+        "aligner": "haut",
+        "empileM": "",
+        "auto": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "g"
       }
      ],
      "s": {},
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "sju9guf75",
-     "type": "encadre",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "b05svvf75",
-       "k": "titre",
-       "c": {
-        "texte": "Mon travail sur le projet",
-        "niveau": "h2",
-        "taille": "texte",
-        "lettres": false
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "bkafl7f75",
-       "k": "surtitre",
-       "c": {
-        "texte": "CHARGÉ DE PRODUCTION"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "bvu89xf75",
-       "k": "texte",
-       "c": {
-        "html": "<p></p><ul><li>Recherche de subventions / mécénats&nbsp;</li><li>Elaboration de dossiers de productions&nbsp;</li><li><span style=\"background-color:rgba(0, 0, 0, 0)\">Elaboration du budget global et détaillé</span></li><li>Planning général et détaillé</li><li>Recherche de lieux et négociation des prix</li></ul><p></p>"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "encadre": true,
-      "pt": 0,
-      "pb": 20
-     },
      "a": {
       "type": "",
       "duree": 0.9,
@@ -2851,94 +2913,39 @@ window.CONTENU = {
       "delai": 0,
       "cible": "section"
      }
-    },
-    {
-     "id": "samsxe2zt",
-     "type": "galerie",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "bf1odg7o9",
-       "k": "titre",
-       "c": {
-        "texte": "Références Photographiques",
-        "niveau": "h2",
-        "taille": "bloc",
-        "lettres": false
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "bzginu2zt",
-       "k": "galerie",
-       "c": {
-        "disposition": "mosaique",
-        "rangees": "auto",
-        "colonnes": 3,
-        "colonnesM": "",
-        "espacement": 12,
-        "ratio": "4/3",
-        "hauteurRang": 300,
-        "hauteurBande": 440,
-        "defilementAuto": false,
-        "survol": "",
-        "images": [
-         {
-          "src": "images/bibliotheque/1-tfera.webp",
-          "nr": 1.7474,
-          "nrs": "images/bibliotheque/1-tfera.webp"
-         },
-         {
-          "src": "images/bibliotheque/2-tfg01.webp",
-          "nr": 1.5644,
-          "nrs": "images/bibliotheque/2-tfg01.webp"
-         },
-         {
-          "src": "images/bibliotheque/3-tfgwm.webp",
-          "nr": 1.4843,
-          "nrs": "images/bibliotheque/3-tfgwm.webp"
-         },
-         {
-          "src": "images/bibliotheque/4-tfi3z.webp",
-          "nr": 1.5339,
-          "nrs": "images/bibliotheque/4-tfi3z.webp"
-         },
-         {
-          "src": "images/bibliotheque/5-tfjjp.webp",
-          "nr": 1.7757,
-          "nrs": "images/bibliotheque/5-tfjjp.webp"
-         },
-         {
-          "src": "images/bibliotheque/6-tfkp1.webp",
-          "nr": 1.4881,
-          "nrs": "images/bibliotheque/6-tfkp1.webp"
-         }
-        ]
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {},
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
     }
    ]
   }
  ],
  "bibliotheque": [
+  {
+   "src": "images/bibliotheque/20261216-124231-r1yjy-rognee-r3tab.webp",
+   "nom": "20261216_124231 (rognée)"
+  },
+  {
+   "src": "images/bibliotheque/20261216-164637-r20hd-rognee-r3fc9.webp",
+   "nom": "20261216_164637 (rognée)"
+  },
+  {
+   "src": "images/bibliotheque/20261216-172457-r21tl-rognee-r2t16.webp",
+   "nom": "20261216_172457 (rognée)"
+  },
+  {
+   "src": "images/bibliotheque/20261216-172457-r21tl.webp",
+   "nom": "20261216_172457"
+  },
+  {
+   "src": "images/bibliotheque/20261216-164637-r20hd.webp",
+   "nom": "20261216_164637"
+  },
+  {
+   "src": "images/bibliotheque/20261216-124231-r1yjy.webp",
+   "nom": "20261216_124231"
+  },
+  {
+   "src": "images/bibliotheque/20261216-170743-r0web.webp",
+   "nom": "20261216_170743"
+  },
   {
    "src": "images/bibliotheque/cover-tlq0p.webp",
    "nom": "Cover"
@@ -3313,6 +3320,10 @@ window.CONTENU = {
   }
  ],
  "documents": [
+  {
+   "src": "documents/cv-yoann-simonneau-q8haj.pdf",
+   "nom": "CV Yoann Simonneau"
+  },
   {
    "src": "documents/yoann-simonneau-cv-wuia2.pdf",
    "nom": "Yoann Simonneau - CV"
