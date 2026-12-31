@@ -1838,360 +1838,6 @@ window.CONTENU = {
    ]
   },
   {
-   "id": "projet-3",
-   "titre": "NEURONA",
-   "type": "projet",
-   "menu": false,
-   "masquer": false,
-   "navigation": true,
-   "carte": {
-    "vignette": "images/bibliotheque/vlcsnap-2026-03-17-19h07m45s189-fjwff.webp",
-    "genre": "Album",
-    "genres": [
-     "Album"
-    ],
-    "roles": [
-     "Réalisation",
-     "Production",
-     "Captation",
-     "Post-production"
-    ],
-    "animation": "",
-    "animSurvol": "",
-    "sousTitre": "Sous-titre à compléter"
-   },
-   "sections": [
-    {
-     "id": "sv0lrsh64",
-     "type": "entete",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "bvcr4oh65",
-       "k": "titre",
-       "c": {
-        "texte": "NEURONA",
-        "niveau": "h1",
-        "taille": "page",
-        "lettres": false
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "by2738h65",
-       "k": "pastille",
-       "c": {
-        "texte": "Album",
-        "textes": [
-         "Album"
-        ]
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "align": "center",
-      "pt": 36,
-      "pb": 24
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "s80yadnat",
-     "type": "galerie",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "bpbmvcnat",
-       "k": "galerie",
-       "c": {
-        "disposition": "grille",
-        "colonnes": 3,
-        "colonnesM": "",
-        "espacement": 41,
-        "ratio": "1.618/1",
-        "hauteurRang": 220,
-        "hauteurBande": 440,
-        "defilementAuto": false,
-        "survol": "",
-        "images": [
-         {
-          "src": "images/bibliotheque/vlcsnap-2026-03-17-19h05m41s333-fjuuz.webp",
-          "nr": 1.7778,
-          "nrs": "images/bibliotheque/vlcsnap-2026-03-17-19h05m41s333-fjuuz.webp"
-         },
-         {
-          "src": "images/bibliotheque/vlcsnap-2026-03-17-19h04m49s336-fjtb7.webp",
-          "nr": 1.7778,
-          "nrs": "images/bibliotheque/vlcsnap-2026-03-17-19h04m49s336-fjtb7.webp"
-         },
-         {
-          "src": "images/bibliotheque/vlcsnap-2026-03-17-19h07m45s189-fjwff.webp",
-          "nr": 1.7778,
-          "nrs": "images/bibliotheque/vlcsnap-2026-03-17-19h07m45s189-fjwff.webp"
-         }
-        ],
-        "rangees": "auto"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "largeur": "large",
-      "pt": 0
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "s1r5hhh64",
-     "type": "fiche",
-     "layout": "deux",
-     "c": {
-      "proportion": 56,
-      "empileM": ""
-     },
-     "blocs": [
-      {
-       "id": "bjfkmdh65",
-       "k": "texte",
-       "c": {
-        "html": "<h2>Studio 205 - \"NEURONA\"</h2><p>Une intelligence artificielle nommée \"NEURONA\" prend peu à peu le contrôle du cerveau d'un patient, le forçant à oublier son passé douloureux en contrepartie de changements d'humeur parfois très brusques et inattendus. Cette dynamique influe sur le comportement de ce dernier qui ne se reconnais plus. Au fur et à mesure que l'histoire avance, il embrasse son destin, et est forcé de reconnaitre qu'il ne peut plus rien maîtriser.</p><p>C'est un album riche sur le plan musical qui mêle les genres Dark-pop et rap, afin de donner une atmosphère sombre, en cohérence avec le thème choisi. Avec une grande variété d'instrumentales, Studio 205 parvient à rendre le tout cohérent, renforcé par des visuels prenants et dystopiques.</p><p>\"NEURONA\" s'inscrit dans notre société actuelle, non seulement sur le sujet des IA qui prennent une place de plus en plus importante dans notre vie, mais également avec la volonté de changement de la jeune génération qui s'embarque sur des chemins remplis d'embûches, parfois au péril de leur innocence.</p>"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "g"
-      },
-      {
-       "id": "b690tch65",
-       "k": "infos",
-       "c": {
-        "lignes": [
-         {
-          "label": "Production Musicale",
-          "valeur": "Studio 205"
-         },
-         {
-          "label": "Artistes Interprètes",
-          "valeur": "Nicolas PANCHOUT - Alexandre TRAYSSAC - Yoann SIMONNEAU"
-         },
-         {
-          "label": "Ingénierie du mixage",
-          "valeur": "Nathan CHEVALLIER - Théo ROUK - Maximilien DUDEMAIDE - Yoann SIMONNEAU"
-         },
-         {
-          "label": "Compositeurs ",
-          "valeur": "Austin WELLER - Producer X"
-         },
-         {
-          "label": "Visualizers",
-          "valeur": "Yoann SIMONNEAU"
-         }
-        ],
-        "colonnes": 1
-       },
-       "s": {
-        "mt": 0
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "d"
-      },
-      {
-       "id": "buh9gtikt",
-       "k": "spotify",
-       "c": {
-        "liens": [
-         "https://open.spotify.com/embed/track/1He15cQklcMYSLABD7yAYV?utm_source=generator&si=eb26f284b9344101"
-        ],
-        "taille": "compact",
-        "colonnes": 1
-       },
-       "s": {
-        "mt": 0
-       },
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "d"
-      },
-      {
-       "id": "bbes2ib2k",
-       "k": "spotify",
-       "c": {
-        "liens": [
-         "https://open.spotify.com/intl-fr/album/5nFoEORfqsvuw3nUdCyGiU?go=1&sp_cid=6b5d5bfd-e1e4-491b-9e57-84d391b516c7&utm_source=embed_player_p&utm_medium=desktop&si=4c37c911ff9a42af&nd=1&dlsi=45be4f41528b4dd0"
-        ],
-        "taille": "compact",
-        "colonnes": 1
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       },
-       "col": "d"
-      }
-     ],
-     "s": {
-      "pb": 0,
-      "pt": 0
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "sdnjtkp2i",
-     "type": "encadre",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "byxdeap2i",
-       "k": "surtitre",
-       "c": {
-        "texte": "MON RÔLE"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "bdfx01p2i",
-       "k": "titre",
-       "c": {
-        "texte": "Mon travail sur le projet",
-        "niveau": "h2",
-        "taille": "texte",
-        "lettres": false
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      },
-      {
-       "id": "b24i6up2i",
-       "k": "texte",
-       "c": {
-        "html": "<p>En tant que co-fondateur et co-président de l'association Studio 205, j'ai pris en charge la production musicale de ce projet (Ecriture, mix de voix, chant) avec le logiciel FL Studio, en collaboration avec plusieurs ingénieurs du son comme Nathan Chevallier ou encore avec SODASOUND. Au sein de l'association nous avons construit toute la direction artistique du projet ainsi que sa diffusion sur les plateformes numériques (Réseaux sociaux via MetaAds et TikTok Studio, distribution sur Distrokid, ...).</p><p>Enfin, j'ai pu réaliser l'ensemble des vizualizers disponible sur l'instagram de Studio 205, de l'idée / captation jusqu'au rendu final, en utilisant le logiciel Davinci Resolve Studio.</p>"
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "encadre": true,
-      "pb": 0,
-      "pt": 20
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    },
-    {
-     "id": "srjymdb3k",
-     "type": "spotify",
-     "layout": "pile",
-     "c": {},
-     "blocs": [
-      {
-       "id": "bu5ic97bl",
-       "k": "galerie",
-       "c": {
-        "disposition": "mosaique",
-        "rangees": "3-1",
-        "colonnes": 3,
-        "colonnesM": "",
-        "espacement": 60,
-        "ratio": "1.618/1",
-        "hauteurRang": 300,
-        "hauteurBande": 440,
-        "defilementAuto": false,
-        "survol": "",
-        "images": [
-         {
-          "src": "images/bibliotheque/still-2026-09-04-234347-3-1-1-gi1q5.webp",
-          "nr": 0.9739,
-          "nrs": "images/bibliotheque/still-2026-09-04-234347-3-1-1-gi1q5.webp"
-         },
-         {
-          "src": "images/bibliotheque/still-2026-09-04-234617-3-1-1-gi2vx.webp",
-          "nr": 1.0445,
-          "nrs": "images/bibliotheque/still-2026-09-04-234617-3-1-1-gi2vx.webp"
-         },
-         {
-          "src": "images/bibliotheque/still-2026-09-04-235236-2-1-1-gi430.webp",
-          "nr": 1.7778,
-          "nrs": "images/bibliotheque/still-2026-09-04-235236-2-1-1-gi430.webp"
-         }
-        ]
-       },
-       "s": {},
-       "t": {},
-       "a": {
-        "type": ""
-       }
-      }
-     ],
-     "s": {
-      "pb": 0,
-      "pt": 37,
-      "largeurPx": 1676,
-      "align": "left"
-     },
-     "a": {
-      "type": "",
-      "duree": 0.9,
-      "delai": 0,
-      "cible": "section"
-     }
-    }
-   ]
-  },
-  {
    "id": "nouveau-projet",
    "titre": "RéSONANCES",
    "type": "projet",
@@ -2542,6 +2188,360 @@ window.CONTENU = {
      ],
      "s": {
       "pt": 27
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    }
+   ]
+  },
+  {
+   "id": "projet-3",
+   "titre": "NEURONA",
+   "type": "projet",
+   "menu": false,
+   "masquer": false,
+   "navigation": true,
+   "carte": {
+    "vignette": "images/bibliotheque/vlcsnap-2026-03-17-19h07m45s189-fjwff.webp",
+    "genre": "Album",
+    "genres": [
+     "Album"
+    ],
+    "roles": [
+     "Réalisation",
+     "Production",
+     "Captation",
+     "Post-production"
+    ],
+    "animation": "",
+    "animSurvol": "",
+    "sousTitre": "Sous-titre à compléter"
+   },
+   "sections": [
+    {
+     "id": "sv0lrsh64",
+     "type": "entete",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "bvcr4oh65",
+       "k": "titre",
+       "c": {
+        "texte": "NEURONA",
+        "niveau": "h1",
+        "taille": "page",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "by2738h65",
+       "k": "pastille",
+       "c": {
+        "texte": "Album",
+        "textes": [
+         "Album"
+        ]
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "align": "center",
+      "pt": 36,
+      "pb": 24
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "s80yadnat",
+     "type": "galerie",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "bpbmvcnat",
+       "k": "galerie",
+       "c": {
+        "disposition": "grille",
+        "colonnes": 3,
+        "colonnesM": "",
+        "espacement": 41,
+        "ratio": "1.618/1",
+        "hauteurRang": 220,
+        "hauteurBande": 440,
+        "defilementAuto": false,
+        "survol": "",
+        "images": [
+         {
+          "src": "images/bibliotheque/vlcsnap-2026-03-17-19h05m41s333-fjuuz.webp",
+          "nr": 1.7778,
+          "nrs": "images/bibliotheque/vlcsnap-2026-03-17-19h05m41s333-fjuuz.webp"
+         },
+         {
+          "src": "images/bibliotheque/vlcsnap-2026-03-17-19h04m49s336-fjtb7.webp",
+          "nr": 1.7778,
+          "nrs": "images/bibliotheque/vlcsnap-2026-03-17-19h04m49s336-fjtb7.webp"
+         },
+         {
+          "src": "images/bibliotheque/vlcsnap-2026-03-17-19h07m45s189-fjwff.webp",
+          "nr": 1.7778,
+          "nrs": "images/bibliotheque/vlcsnap-2026-03-17-19h07m45s189-fjwff.webp"
+         }
+        ],
+        "rangees": "auto"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "largeur": "large",
+      "pt": 0
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "s1r5hhh64",
+     "type": "fiche",
+     "layout": "deux",
+     "c": {
+      "proportion": 56,
+      "empileM": ""
+     },
+     "blocs": [
+      {
+       "id": "bjfkmdh65",
+       "k": "texte",
+       "c": {
+        "html": "<h2>Studio 205 - \"NEURONA\"</h2><p>Une intelligence artificielle nommée \"NEURONA\" prend peu à peu le contrôle du cerveau d'un patient, le forçant à oublier son passé douloureux en contrepartie de changements d'humeur parfois très brusques et inattendus. Cette dynamique influe sur le comportement de ce dernier qui ne se reconnais plus. Au fur et à mesure que l'histoire avance, il embrasse son destin, et est forcé de reconnaitre qu'il ne peut plus rien maîtriser.</p><p>C'est un album riche sur le plan musical qui mêle les genres Dark-pop et rap, afin de donner une atmosphère sombre, en cohérence avec le thème choisi. Avec une grande variété d'instrumentales, Studio 205 parvient à rendre le tout cohérent, renforcé par des visuels prenants et dystopiques.</p><p>\"NEURONA\" s'inscrit dans notre société actuelle, non seulement sur le sujet des IA qui prennent une place de plus en plus importante dans notre vie, mais également avec la volonté de changement de la jeune génération qui s'embarque sur des chemins remplis d'embûches, parfois au péril de leur innocence.</p>"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "g"
+      },
+      {
+       "id": "b690tch65",
+       "k": "infos",
+       "c": {
+        "lignes": [
+         {
+          "label": "Production Musicale",
+          "valeur": "Studio 205"
+         },
+         {
+          "label": "Artistes Interprètes",
+          "valeur": "Nicolas PANCHOUT - Alexandre TRAYSSAC - Yoann SIMONNEAU"
+         },
+         {
+          "label": "Ingénierie du mixage",
+          "valeur": "Nathan CHEVALLIER - Théo ROUK - Maximilien DUDEMAIDE - Yoann SIMONNEAU"
+         },
+         {
+          "label": "Compositeurs ",
+          "valeur": "Austin WELLER - Producer X"
+         },
+         {
+          "label": "Visualizers",
+          "valeur": "Yoann SIMONNEAU"
+         }
+        ],
+        "colonnes": 1
+       },
+       "s": {
+        "mt": 0
+       },
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "d"
+      },
+      {
+       "id": "buh9gtikt",
+       "k": "spotify",
+       "c": {
+        "liens": [
+         "https://open.spotify.com/embed/track/1He15cQklcMYSLABD7yAYV?utm_source=generator&si=eb26f284b9344101"
+        ],
+        "taille": "compact",
+        "colonnes": 1
+       },
+       "s": {
+        "mt": 0
+       },
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "d"
+      },
+      {
+       "id": "bbes2ib2k",
+       "k": "spotify",
+       "c": {
+        "liens": [
+         "https://open.spotify.com/intl-fr/album/5nFoEORfqsvuw3nUdCyGiU?go=1&sp_cid=6b5d5bfd-e1e4-491b-9e57-84d391b516c7&utm_source=embed_player_p&utm_medium=desktop&si=4c37c911ff9a42af&nd=1&dlsi=45be4f41528b4dd0"
+        ],
+        "taille": "compact",
+        "colonnes": 1
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       },
+       "col": "d"
+      }
+     ],
+     "s": {
+      "pb": 0,
+      "pt": 0
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "sdnjtkp2i",
+     "type": "encadre",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "byxdeap2i",
+       "k": "surtitre",
+       "c": {
+        "texte": "MON RÔLE"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "bdfx01p2i",
+       "k": "titre",
+       "c": {
+        "texte": "Mon travail sur le projet",
+        "niveau": "h2",
+        "taille": "texte",
+        "lettres": false
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      },
+      {
+       "id": "b24i6up2i",
+       "k": "texte",
+       "c": {
+        "html": "<p>En tant que co-fondateur et co-président de l'association Studio 205, j'ai pris en charge la production musicale de ce projet (Ecriture, mix de voix, chant) avec le logiciel FL Studio, en collaboration avec plusieurs ingénieurs du son comme Nathan Chevallier ou encore avec SODASOUND. Au sein de l'association nous avons construit toute la direction artistique du projet ainsi que sa diffusion sur les plateformes numériques (Réseaux sociaux via MetaAds et TikTok Studio, distribution sur Distrokid, ...).</p><p>Enfin, j'ai pu réaliser l'ensemble des vizualizers disponible sur l'instagram de Studio 205, de l'idée / captation jusqu'au rendu final, en utilisant le logiciel Davinci Resolve Studio.</p>"
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "encadre": true,
+      "pb": 0,
+      "pt": 20
+     },
+     "a": {
+      "type": "",
+      "duree": 0.9,
+      "delai": 0,
+      "cible": "section"
+     }
+    },
+    {
+     "id": "srjymdb3k",
+     "type": "spotify",
+     "layout": "pile",
+     "c": {},
+     "blocs": [
+      {
+       "id": "bu5ic97bl",
+       "k": "galerie",
+       "c": {
+        "disposition": "mosaique",
+        "rangees": "3-1",
+        "colonnes": 3,
+        "colonnesM": "",
+        "espacement": 60,
+        "ratio": "1.618/1",
+        "hauteurRang": 300,
+        "hauteurBande": 440,
+        "defilementAuto": false,
+        "survol": "",
+        "images": [
+         {
+          "src": "images/bibliotheque/still-2026-09-04-234347-3-1-1-gi1q5.webp",
+          "nr": 0.9739,
+          "nrs": "images/bibliotheque/still-2026-09-04-234347-3-1-1-gi1q5.webp"
+         },
+         {
+          "src": "images/bibliotheque/still-2026-09-04-234617-3-1-1-gi2vx.webp",
+          "nr": 1.0445,
+          "nrs": "images/bibliotheque/still-2026-09-04-234617-3-1-1-gi2vx.webp"
+         },
+         {
+          "src": "images/bibliotheque/still-2026-09-04-235236-2-1-1-gi430.webp",
+          "nr": 1.7778,
+          "nrs": "images/bibliotheque/still-2026-09-04-235236-2-1-1-gi430.webp"
+         }
+        ]
+       },
+       "s": {},
+       "t": {},
+       "a": {
+        "type": ""
+       }
+      }
+     ],
+     "s": {
+      "pb": 0,
+      "pt": 37,
+      "largeurPx": 1676,
+      "align": "left"
      },
      "a": {
       "type": "",
